@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Ильяс Азелханов</title>
+<meta name="description" content="DevRel в BCC HUB. Делаю продукты с ИИ и учу команды им пользоваться. Кейсы, опыт, проекты и контакты.">
+<link rel="canonical" href="https://elazazel.github.io/ilyas-azelkhanov-portfolio/bio/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="@elazart">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://elazazel.github.io/ilyas-azelkhanov-portfolio/bio/">
+<meta property="og:title" content="Ильяс Азелханов">
+<meta property="og:description" content="DevRel в BCC HUB. Делаю продукты с ИИ и учу команды им пользоваться. Кейсы, опыт, проекты и контакты.">
+<meta property="og:image" content="https://elazazel.github.io/ilyas-azelkhanov-portfolio/bio/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ильяс Азелханов, портрет">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0C1020">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" as="font" type="font/woff2" href="a/geologica.f609f7a3.woff2" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<style>
+@font-face{font-family:Geologica;src:url(a/geologica.f609f7a3.woff2) format("woff2");font-weight:300 800;font-display:swap}
+:root{
+  color-scheme:light;
+  --ink:#0B1020;--night:#0C1020;--slate:#4A5168;--line:#D7DCE6;--mist:#EEF1F7;--paper:#fff;
+  --blue:#2464FB;--sky:#7A9DFF;
+  --gap:12px;--side:14px;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--mist);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--mist);color:var(--ink);font:400 16px/1.45 Geologica,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+img,svg{display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;text-align:left;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.page{width:100%;max-width:440px;margin:0 auto;padding-bottom:calc(36px + env(safe-area-inset-bottom,0px));overflow:hidden}
+
+/* Обложка и карточка */
+.cover{position:relative;height:calc(312px + env(safe-area-inset-top,0px));background:var(--night);overflow:hidden;color:#fff;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;isolation:isolate}
+.amb{position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .8s}
+.cover.live .amb{opacity:1}
+.amb i{position:absolute;display:block}
+.amb .g1{width:520px;height:520px;left:-90px;top:-220px;background:radial-gradient(closest-side,rgba(36,100,251,.62),rgba(36,100,251,0));animation:drift 13s ease-in-out infinite alternate}
+.amb .g2{width:420px;height:420px;right:-190px;top:60px;background:radial-gradient(closest-side,rgba(122,157,255,.34),rgba(122,157,255,0));animation:drift 17s ease-in-out infinite alternate-reverse}
+.amb .z{width:120px;height:760px;left:0;top:-220px;background:linear-gradient(to right,transparent,rgba(160,185,255,.13) 45%,rgba(160,185,255,.13) 55%,transparent);animation:beam 9s linear infinite}
+@keyframes drift{from{transform:translate(-40px,0) scale(1)}to{transform:translate(150px,90px) scale(1.18)}}
+@keyframes beam{from{transform:translateX(-420px) rotate(52deg)}to{transform:translateX(720px) rotate(52deg)}}
+.top{position:absolute;z-index:3;left:0;right:0;top:env(safe-area-inset-top,0px);padding:10px calc(var(--side) + 12px) 0}
+.segs{display:flex;gap:4px}
+.segs i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.26);overflow:hidden}
+.segs i::after{content:"";display:block;height:100%;border-radius:2px;background:#fff;transform:scaleX(0);transform-origin:0 50%}
+.segs .done::after{transform:none}
+.segs .now::after{animation:seg var(--t,5.2s) linear both}
+@keyframes seg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.bar{display:flex;align-items:center;margin-top:3px}
+.handle{display:flex;align-items:center;min-height:44px;margin-right:auto;font-weight:600;font-size:17px;letter-spacing:-.01em}
+.pz{width:44px;height:44px;display:grid;place-items:center;color:rgba(255,255,255,.82)}
+.pz svg{width:16px;height:16px}.pz .pl{display:none}
+.cover.halt .pz .pl{display:block}.cover.halt .pz .pa{display:none}
+.em{width:46px;margin-left:4px;opacity:0;transition:opacity .4s}
+.cover.docked .em{opacity:1}
+.cover.halt *,.cover.halt *::after{animation-play-state:paused!important}
+.nav{position:absolute;z-index:2;top:0;bottom:0;width:64%;right:0}.nav.prev{left:0;width:36%}
+.nav:focus-visible{outline-offset:-6px;outline-color:#fff}
+.sc{position:absolute;left:0;right:0;top:calc(72px + env(safe-area-inset-top,0px));height:206px;visibility:hidden;opacity:0;transition:opacity .25s,visibility 0s .25s}
+.sc.on{visibility:visible;opacity:1;transition:opacity .25s}
+.sc0{top:env(safe-area-inset-top,0px);height:312px;background:var(--night)}
+.sc0 img{position:absolute;left:54%;top:52px;width:330px;height:auto;max-width:none;transform:translateX(-50%)}
+.sc .tx{position:absolute;left:calc(var(--side) + 12px);top:0;width:45.5%}
+.sc .tx b{display:block;font-size:clamp(22px,6.3vw,27px);line-height:1.04;font-weight:740;letter-spacing:-.04em}
+.sc .tx span{display:block;margin-top:9px;font-size:14px;line-height:1.32;color:#D5DEF7}
+.sc .ar{position:absolute;right:var(--side);top:0;width:42.5%;max-width:182px;height:206px;overflow:visible}
+.ar text{font-family:Geologica,sans-serif}
+.sc.on .tx{animation:in .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateX(18px)}}
+.sc.on .a{animation:rise .45s calc(var(--i)*1ms) cubic-bezier(.2,1.2,.4,1) both;transform-box:fill-box;transform-origin:center}
+@keyframes rise{from{opacity:0;transform:translateY(12px) scale(.94)}}
+.sc.on .p{animation:pop .35s calc(var(--i)*1ms) cubic-bezier(.2,1.5,.4,1) both;transform-box:fill-box;transform-origin:center}
+.sc.on .lit{animation:lit .3s calc(var(--i)*1ms) both}
+@keyframes lit{from{fill:rgba(255,255,255,.2)}to{fill:#fff}}
+.dr{stroke-dasharray:1}.sc.on .dr{animation:dr .4s calc(var(--i)*1ms) ease-out both}
+@keyframes dr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.sc.on .press{animation:press .5s 2.5s both;transform-box:fill-box;transform-origin:center}
+@keyframes press{40%{transform:scale(.93)}}
+.sc.on .fly{animation:fly .7s 3.3s cubic-bezier(.5,0,.8,.4) both}
+@keyframes fly{to{transform:translate(70px,-90px);opacity:0}}
+.reel{position:absolute;right:var(--side);top:-12px;width:43%;max-width:186px;height:262px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:8px;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 76%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 76%,transparent)}
+.reel div{display:grid;gap:8px;align-content:start;animation:roll 15s linear infinite}
+.reel div+div{animation-direction:reverse}
+@keyframes roll{to{transform:translateY(calc(-50% - 4px))}}
+.reel span{display:grid;place-items:center;height:56px;border-radius:14px;background:#fff;padding:8px}
+.reel img{max-width:100%;max-height:34px;object-fit:contain}
+.me{position:relative;z-index:3;margin:-32px var(--side) 0;background:var(--paper);border-radius:28px;padding:18px 18px 18px}
+.me-top{display:flex;align-items:flex-end;gap:14px;margin-top:-62px}
+.ava{flex:none;width:108px;height:108px;border-radius:50%;border:6px solid var(--paper);object-fit:cover;background:var(--night)}
+h1{font-size:23px;line-height:1.08;font-weight:720;letter-spacing:-.03em;padding-top:58px}
+.role{margin-top:14px;font-weight:600;font-size:16px}
+.about{margin-top:4px;color:var(--slate);font-size:15.5px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:8px 14px;border-radius:999px;font-weight:600;font-size:15px;letter-spacing:-.01em;white-space:nowrap;transition:transform .15s}
+.btn:active,.tile:active{transform:scale(.985)}
+.btn svg{width:19px;height:19px;flex:none}
+.btn-ink{background:var(--ink);color:#fff}.btn-soft{background:var(--mist)}
+.soc{display:flex;gap:10px;margin:var(--gap) var(--side) 0;padding:10px 14px;background:var(--paper);border-radius:999px}
+.soc a{width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}
+.soc svg{width:20px;height:20px}
+
+/* Плитки */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin:var(--gap) var(--side) 0}
+.wide{grid-column:1/-1}.tall{grid-row:span 2}
+.tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;width:100%;min-height:156px;padding:16px;border-radius:26px;overflow:hidden;isolation:isolate;background:var(--paper);transition:transform .15s}
+.tile b{display:block;font-weight:720;font-size:21px;line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
+.tile span.s{display:block;margin-top:6px;font-size:13.5px;line-height:1.28;color:var(--slate)}
+.on-dark{color:#fff}.tile.on-dark span.s{color:#fff;opacity:.86}
+.tile .art{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+.tile .ph{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.shade::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(11,16,32,.9),rgba(11,16,32,.55) 34%,rgba(11,16,32,0) 66%)}
+.go{position:absolute;right:12px;top:12px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.94);color:var(--ink)}
+.go svg{width:14px;height:14px}
+.paper .go{background:var(--mist)}
+.big b{font-size:29px}
+
+h2{display:flex;align-items:flex-end;justify-content:space-between;margin:44px calc(var(--side) + 6px) 16px;font-size:37px;line-height:.98;font-weight:760;letter-spacing:-.045em}
+h2 svg{width:30px;height:30px;color:var(--blue);flex:none}
+
+/* Для команд */
+.team{min-height:236px;background:#0A0D16}
+.team .ph{left:auto;right:-46px;width:262px;object-position:50% 0;-webkit-mask-image:linear-gradient(to right,transparent,#000 46%);mask-image:linear-gradient(to right,transparent,#000 46%)}
+.team::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(10,13,22,.88),transparent 58%)}
+.team b{font-size:31px;max-width:9.2em}
+
+/* Хакатон */
+.hack{min-height:224px;background:var(--night)}
+.hack b,.hack .s{max-width:46%}
+.hack b{font-size:26px}
+/* DBA */
+.dba{background:var(--blue)}
+.dba .art{height:60%}.dba b{font-size:20px}
+/* Babson, курс */
+.course{background:var(--sky)}
+.course b,.bab b{font-size:20px}
+.bic{min-height:244px}
+.bic .ph{object-position:50% 0}
+.crack{min-height:228px}
+.crack b{font-size:58px;letter-spacing:-.06em;line-height:.9;color:var(--blue)}
+.crack .s{font-size:15px!important;color:var(--ink)!important}
+
+/* Списки */
+.card{margin:var(--gap) var(--side) 0;background:var(--paper);border-radius:26px;padding:6px 18px}
+.row{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:15px 0;align-items:baseline}
+.row+.row{border-top:1px solid var(--line)}
+.row .y{font-weight:720;font-size:18px;letter-spacing:-.03em;color:var(--blue)}
+.row strong{display:block;font-weight:640;font-size:16.5px;line-height:1.22;letter-spacing:-.02em}
+.row em{display:block;font-style:normal;color:var(--slate);font-size:14px;line-height:1.35;margin-top:3px}
+.row.flat{grid-template-columns:1fr auto}
+.row.flat .t{color:var(--slate);font-size:14px;white-space:nowrap}
+a.row .o{width:14px;height:14px;color:var(--slate);align-self:center}
+
+/* Логотипы */
+.logos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 var(--side)}
+.logos li{height:78px;border-radius:18px;background:#fff;display:grid;place-items:center;padding:10px;text-align:center;font-weight:600;font-size:13.5px;line-height:1.15}
+.logos img{max-width:100%;max-height:44px;width:auto;height:auto;object-fit:contain}
+.logos li.d{background:#14285a}
+.logos li.x{display:none}
+.logos.all li.x{display:grid}
+.more{display:block;width:calc(100% - var(--side)*2);margin:10px var(--side) 0;min-height:50px;border-radius:999px;background:var(--paper);font-weight:600;font-size:15px;text-align:center}
+
+/* Проекты */
+.og{min-height:352px;background:#6D43E8}
+.og .p{position:absolute;z-index:-1;width:158px;height:auto;border-radius:20px;box-shadow:0 18px 40px rgba(20,5,70,.45);border:3px solid #15102b}
+.og .p1{left:18px;top:30px;transform:rotate(-6deg)}
+.og .p2{right:14px;top:56px;transform:rotate(6deg)}
+.og::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,#5a30d6 24%,rgba(90,48,214,.8) 34%,transparent 54%)}
+.vid{padding:0 0 18px;background:#E3D8F6;justify-content:flex-start}
+.vid img{width:100%;height:auto}
+.vid .rw{display:flex;align-items:center;gap:14px;margin:14px 16px 0}
+.vid .tl{flex:1;min-width:0;overflow:visible}.vid .go{position:static;flex:none}
+.vid b,.vid span.s{padding:0 16px}
+.vid b{margin-top:14px}.vid span.s{color:#3B3360}
+.js .vid .cl{transform:translateX(calc(var(--n)*12px))}
+.js .vid.on .cl{transform:none;transition:transform .5s cubic-bezier(.3,1.2,.4,1);transition-delay:calc(.3s + var(--n)*.16s)}
+.js .vid.on .hd{animation:hd 2.4s 1.3s ease-in-out both}
+.vid .hd{transform:translateX(206px)}
+@keyframes hd{from{transform:none}to{transform:translateX(206px)}}
+.alip{min-height:236px}.alip .ph{object-position:30% 0}
+.arch{min-height:196px;background:#123CB0}
+.arch b,.arch .s{max-width:56%}
+
+.exp .tile{min-height:172px}
+.exp .tv{min-height:226px}
+.exp .tile b{font-size:18px}
+
+.pod{min-height:212px;background:var(--ink)}
+.pod b{font-size:25px;max-width:12em}
+.play{position:absolute;left:16px;top:16px;width:52px;height:52px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center}
+.play svg{width:20px;height:20px;margin-left:3px}
+.vc{background:#fff}.alm{background:#fff}
+.vc b,.alm b{font-size:18px}
+
+.cta{margin:44px var(--side) 0;padding:26px 20px 20px;border-radius:30px;background:var(--blue);color:#fff}
+.cta b{display:block;font-size:35px;line-height:.98;font-weight:760;letter-spacing:-.045em;text-wrap:balance}
+.cta p{margin-top:14px;font-size:16px;line-height:1.42}
+.cta .btns{margin-top:22px;grid-template-columns:1fr}
+.cta .btn-soft{background:rgba(255,255,255,.18);color:#fff}
+.cta .btn-w{background:#fff;color:var(--ink)}
+footer{display:flex;align-items:center;gap:12px;margin:26px calc(var(--side) + 6px) 0;color:var(--slate);font-size:14px}
+footer svg{width:46px;height:auto;color:var(--ink)}
+
+/* Плавающая кнопка */
+.dock{position:fixed;z-index:5;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translate(-50%,140%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s;display:flex;align-items:center;gap:10px;min-height:54px;padding:5px 22px 5px 6px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:15.5px;white-space:nowrap;box-shadow:0 10px 30px rgba(11,16,32,.32)}
+.dock img{width:44px;height:44px;border-radius:50%}
+.dock.show{transform:translate(-50%,0);visibility:visible;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+
+/* Нижний лист */
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:440px;max-height:88vh;max-height:88dvh;overflow:auto;border-radius:28px 28px 0 0;background:#fff;color:var(--ink)}
+dialog::backdrop{background:rgba(11,16,32,.55)}
+dialog[open]{animation:up .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40%)}}
+.sh{padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px))}
+.sh h3{font-size:27px;line-height:1.04;font-weight:740;letter-spacing:-.035em;padding-right:52px;text-wrap:balance}
+.sh p{margin-top:14px;font-size:16.5px;line-height:1.48}
+.sh dl{margin-top:18px;border-top:1px solid var(--line)}
+.sh dl div{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sh dt{color:var(--slate)}
+.sh .ln{display:grid;gap:8px;margin-top:20px}
+.x-btn{position:absolute;right:14px;top:16px;width:44px;height:44px;border-radius:50%;background:var(--mist);display:grid;place-items:center}
+.x-btn svg{width:16px;height:16px}
+
+/* Рисунки оживают один раз, когда плитка попала на экран */
+.js .hack .scan{transform:translateY(0);opacity:0}
+.js .hack .m,.js .hack .q{opacity:0}
+.js .hack.on .scan{animation:scan 2.2s .2s ease-in-out both}
+.js .hack.on .m,.js .hack.on .q{animation:pop .35s both cubic-bezier(.2,1.5,.4,1)}
+.hack .m,.hack .q{transform-box:fill-box;transform-origin:center}
+.js .hack.on .d1{animation-delay:.75s}.js .hack.on .d2{animation-delay:1.25s}.js .hack.on .d3{animation-delay:1.85s}
+@keyframes scan{0%{opacity:0;transform:translateY(0)}12%{opacity:1}88%{opacity:1}100%{opacity:0;transform:translateY(118px)}}
+@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+.dba .knob{transform:translateX(58px)}.dba .trk{fill:#fff}.dba .knob circle{fill:var(--blue)}.dba .knob path{fill:#fff}
+.js .dba .knob{transform:none}.js .dba .trk{fill:rgba(255,255,255,.3)}
+.js .dba.on .knob{transform:translateX(58px);transition:transform .5s .5s cubic-bezier(.3,1.4,.5,1)}
+.js .dba.on .trk{fill:#fff;transition:fill .4s .5s}
+.bab .w{fill:var(--blue)}
+.js .bab .w{fill:var(--line)}.js .bab.on .w{fill:var(--blue);transition:fill .4s .9s}
+.js .bab.on .w+.w,.js .bab.on .w2{transition-delay:1.2s}
+.js .course.on .hero{animation:hop 1.5s .4s steps(12) both}
+@keyframes hop{0%{transform:translate(-62px,0)}40%{transform:translate(-36px,0)}62%{transform:translate(-14px,-30px)}80%,100%{transform:translate(0,-16px)}}
+.course .hero{transform:translate(0,-16px)}
+.js .course.on .coin{animation:coin .3s 1.55s both}
+@keyframes coin{to{opacity:0;transform:translateY(-10px)}}
+.route{stroke-dasharray:1;stroke-dashoffset:0}
+.js .crack .route{stroke-dashoffset:1}.js .crack.on .route{stroke-dashoffset:0;transition:stroke-dashoffset 1.3s .3s ease-out}
+.bld{stroke-dasharray:1;stroke-dashoffset:0}
+.js .arch .bld{stroke-dashoffset:1}.js .arch.on .bld{stroke-dashoffset:0;transition:stroke-dashoffset 1.6s .2s ease-out}
+.js .arch .f{opacity:0}.js .arch.on .f{opacity:1;transition:opacity .6s 1.5s}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .sc.on .fly{animation:none}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
+}
+@media (min-width:600px){body{padding:28px 0}.page{border-radius:36px;background:var(--mist)}html,body{background:#DFE4EE}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-out" viewBox="0 0 14 14"><path d="M3 11 11 3M4.5 3H11v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 14 14"><path d="M7 2v10M2 7h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 30 30"><path d="M6 6 24 24M24 9v15H9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-telegram" viewBox="0 0 24 24"><path fill="currentColor" d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></symbol><symbol id="i-instagram" viewBox="0 0 24 24"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol><symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol><symbol id="i-threads" viewBox="0 0 24 24"><path fill="currentColor" d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></symbol><symbol id="i-facebook" viewBox="0 0 24 24"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></symbol><symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+</svg>
+
+<div class="page">
+  <header>
+    <div class="cover" id="cover" role="group" aria-label="Коротко: чем могу помочь">
+      <div class="amb" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="z"></i></div>
+      <div class="top">
+        <div class="segs" id="segs" aria-hidden="true"><i class="now"></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="bar">
+          <a class="handle" href="https://www.instagram.com/elazart/" target="_blank" rel="noopener">@elazart</a>
+          <button class="pz" id="pz" aria-label="Остановить показ" hidden><svg class="pa" viewBox="0 0 16 16"><path d="M5 2.500v11M11 2.500v11" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><svg class="pl" viewBox="0 0 16 16"><path d="M4 2.200v11.600L13.500 8z" fill="currentColor" stroke="currentColor" stroke-width="1.500" stroke-linejoin="round"/></svg></button>
+          <span class="em" aria-hidden="true"><svg viewBox="90 0 762 446"><path fill="#fff" d="M342.43,192.6l-30.94,57.57-34.1,62.91-69.53,124.13c-3.45,6.16-9.51,8.15-16.24,8.13l-77.74-.25c-1.77,0-3.35-.87-4.11-1.55-.91-.81-2.04-3.76-1.12-5.45l44.9-82.23,80.16-146.66L344.55.07l68.69-.05,37.54,60.86,77.69,127.46-51.86,39.98-20.1,15.04-58.72-100.39-15.44-26.28-39.92,75.91Z"/><path fill="#7A9DFF" d="M257.6,445.22c-8.39-.02-14.83-5.26-17.55-12.16-3.1-7.87-.98-16.31,5.81-21.67l9.46-7.46,29.07-20.08,119.38-85.13,29.53-21.88c68.39-50.66,135.14-102.42,200.49-156.91l37.5-32.6-179.84-.2L437.66.05l359.21-.05c13.35,1.66,24.81,8.63,31.73,19.31,13.02,20.09,6.57,43.02-11.59,56.96l-35.89,29.98-29.85,24.29-89.59,71.25-134.53,104.28c-59.91,46.44-121.53,89.75-185.42,130.11-10.17,6.43-20.24,9.17-32.27,9.15l-51.87-.1Z"/><polygon fill="#fff" points="850.28 445.12 572.57 445.13 507.33 336.36 561.63 295.62 583.57 278.79 643.08 377.2 810.38 377.09 836.85 421.25 850.28 445.12"/></svg></span>
+        </div>
+      </div>
+      <button class="nav prev" id="prev" aria-label="Предыдущий экран" hidden></button>
+      <button class="nav" id="next" aria-label="Следующий экран" hidden></button>
+
+      <div class="sc sc0 on">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="a/cover-still.07ad99ea.webp">
+          <img src="a/cover.7c3eed91.webp" width="720" height="427" alt="Эмблема AZ">
+        </picture>
+      </div>
+
+      <div class="sc">
+        <div class="tx"><b>Разберём задачу вашей команды</b><span>Решим, что поручить ИИ, а что проверит человек</span></div>
+        <svg class="ar" viewBox="0 0 170 206" aria-hidden="true">
+          <g class="a" style="--i:120"><rect width="170" height="200" rx="20" fill="#fff"/><text x="14" y="33" font-size="15.500" font-weight="720" letter-spacing="-.4" fill="#0B1020">Отчёт за неделю</text></g>
+          <g class="a" style="--i:350"><rect x="12" y="54" width="146" height="38" rx="11" fill="#EEF1F7"/><text x="23" y="77" font-size="13" font-weight="560" fill="#0B1020">Собрать</text></g><g class="p" style="--i:1050"><rect x="116" y="62" width="36" height="22" rx="11" fill="#2464FB"/><text x="134.0" y="77" font-size="11.500" font-weight="640" text-anchor="middle" fill="#fff">ИИ</text></g><g class="a" style="--i:500"><rect x="12" y="100" width="146" height="38" rx="11" fill="#EEF1F7"/><text x="23" y="123" font-size="13" font-weight="560" fill="#0B1020">Описать</text></g><g class="p" style="--i:1600"><rect x="116" y="108" width="36" height="22" rx="11" fill="#2464FB"/><text x="134.0" y="123" font-size="11.500" font-weight="640" text-anchor="middle" fill="#fff">ИИ</text></g><g class="a" style="--i:650"><rect x="12" y="146" width="146" height="38" rx="11" fill="#EEF1F7"/><text x="23" y="169" font-size="13" font-weight="560" fill="#0B1020">Проверить</text></g><g class="p" style="--i:2150"><rect x="116" y="154" width="36" height="22" rx="11" fill="#0B1020"/><text x="134.0" y="169" font-size="11.500" font-weight="640" text-anchor="middle" fill="#fff">Вы</text></g>
+        </svg>
+      </div>
+
+      <div class="sc">
+        <div class="tx"><b>6 часов практики с командой</b><span>8–15 человек, ваши задачи, потом 30 дней в <nobr>OG CRE8R²</nobr></span></div>
+        <svg class="ar" viewBox="0 0 170 206" aria-hidden="true"><g transform="translate(4 22)"><g class="lit" style="--i:250" fill="#fff"><circle cx="17" cy="11" r="8"/><path d="M3 36c0-9 6-14 14-14s14 5 14 14z"/></g><g class="p" style="--i:1750"><circle cx="30" cy="8" r="7" fill="#2464FB"/><path d="M26.800 8.200l2.200 2.200 4-4.400" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(46 22)"><g class="lit" style="--i:360" fill="#fff"><circle cx="17" cy="11" r="8"/><path d="M3 36c0-9 6-14 14-14s14 5 14 14z"/></g><g class="p" style="--i:1840"><circle cx="30" cy="8" r="7" fill="#2464FB"/><path d="M26.800 8.200l2.200 2.200 4-4.400" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(88 22)"><g class="lit" style="--i:470" fill="#fff"><circle cx="17" cy="11" r="8"/><path d="M3 36c0-9 6-14 14-14s14 5 14 14z"/></g><g class="p" style="--i:1930"><circle cx="30" cy="8" r="7" fill="#2464FB"/><path d="M26.800 8.200l2.200 2.200 4-4.400" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(130 22)"><g class="lit" style="--i:580" fill="#fff"><circle cx="17" cy="11" r="8"/><path d="M3 36c0-9 6-14 14-14s14 5 14 14z"/></g><g class="p" style="--i:2020"><circle cx="30" cy="8" r="7" fill="#2464FB"/><path d="M26.800 8.200l2.200 2.200 4-4.400" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(4 78)"><g class="lit" style="--i:690" fill="#fff"><circle cx="17" cy="11" r="8"/><path d="M3 36c0-9 6-14 14-14s14 5 14 14z"/></g><g class="p" style="--i:2110"><circle cx="30" cy="8" r="7" fill="#2464FB"/><path d="M26.800 8.200l2.200 2.200 4-4.400" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(46 78)"><g class="lit" style="--i:800" fill="#fff"><circle cx="17" cy="11" r="8"/><path d="M3 36c0-9 6-14 14-14s14 5 14 14z"/></g><g class="p" style="--i:2200"><circle cx="30" cy="8" r="7" fill="#2464FB"/><path d="M26.800 8.200l2.200 2.200 4-4.400" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(88 78)"><g class="lit" style="--i:910" fill="#fff"><circle cx="17" cy="11" r="8"/><path d="M3 36c0-9 6-14 14-14s14 5 14 14z"/></g><g class="p" style="--i:2290"><circle cx="30" cy="8" r="7" fill="#2464FB"/><path d="M26.800 8.200l2.200 2.200 4-4.400" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(130 78)"><g class="lit" style="--i:1020" fill="#fff"><circle cx="17" cy="11" r="8"/><path d="M3 36c0-9 6-14 14-14s14 5 14 14z"/></g><g class="p" style="--i:2380"><circle cx="30" cy="8" r="7" fill="#2464FB"/><path d="M26.800 8.200l2.200 2.200 4-4.400" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(4 134)"><g class="lit" style="--i:1130" fill="#fff"><circle cx="17" cy="11" r="8"/><path d="M3 36c0-9 6-14 14-14s14 5 14 14z"/></g><g class="p" style="--i:2470"><circle cx="30" cy="8" r="7" fill="#2464FB"/><path d="M26.800 8.200l2.200 2.200 4-4.400" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(46 134)"><g class="lit" style="--i:1240" fill="#fff"><circle cx="17" cy="11" r="8"/><path d="M3 36c0-9 6-14 14-14s14 5 14 14z"/></g><g class="p" style="--i:2560"><circle cx="30" cy="8" r="7" fill="#2464FB"/><path d="M26.800 8.200l2.200 2.200 4-4.400" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(88 134)"><g class="lit" style="--i:1350" fill="#fff"><circle cx="17" cy="11" r="8"/><path d="M3 36c0-9 6-14 14-14s14 5 14 14z"/></g><g class="p" style="--i:2650"><circle cx="30" cy="8" r="7" fill="#2464FB"/><path d="M26.800 8.200l2.200 2.200 4-4.400" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(130 134)"><g class="lit" style="--i:1460" fill="#fff"><circle cx="17" cy="11" r="8"/><path d="M3 36c0-9 6-14 14-14s14 5 14 14z"/></g><g class="p" style="--i:2740"><circle cx="30" cy="8" r="7" fill="#2464FB"/><path d="M26.800 8.200l2.200 2.200 4-4.400" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg>
+      </div>
+
+      <div class="sc">
+        <div class="tx"><b>Приложение в Telegram под одну задачу</b><span>Пилот за 4–6 недель и 30 дней поддержки</span></div>
+        <svg class="ar" viewBox="0 0 170 206" aria-hidden="true">
+          <g class="a" style="--i:100"><rect x="22" y="0" width="126" height="240" rx="24" fill="#fff"/><rect x="66" y="9" width="38" height="6" rx="3" fill="#D7DCE6"/></g>
+          <g class="a" style="--i:500"><rect x="34" y="27" width="102" height="50" rx="13" fill="#7A9DFF"/><circle cx="54" cy="52" r="11" fill="#fff"/><rect x="73" y="42" width="50" height="7" rx="3.500" fill="#fff"/><rect x="73" y="55" width="34" height="7" rx="3.500" fill="#fff" opacity=".7"/></g>
+          <g class="a" style="--i:850"><rect x="34" y="85" width="47" height="46" rx="12" fill="#EEF1F7"/><rect x="43" y="113" width="28" height="6" rx="3" fill="#4A5168" opacity=".5"/><circle cx="51" cy="101" r="6" fill="#2464FB"/></g>
+          <g class="a" style="--i:1100"><rect x="89" y="85" width="47" height="46" rx="12" fill="#EEF1F7"/><rect x="98" y="113" width="22" height="6" rx="3" fill="#4A5168" opacity=".5"/><circle cx="106" cy="101" r="6" fill="#0B1020"/></g>
+          <g class="a" style="--i:1500"><g class="press"><rect x="34" y="141" width="102" height="36" rx="18" fill="#2464FB"/><text x="85" y="164" text-anchor="middle" font-size="13.500" font-weight="640" fill="#fff">Записаться</text></g></g>
+          <g class="p" style="--i:3000"><rect x="96" y="128" width="74" height="28" rx="14" fill="#0B1020"/><path class="dr" style="--i:3150" pathLength="1" d="M107 142l4 4 7-8" fill="none" stroke="#7A9DFF" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/><text x="124" y="146.500" font-size="12" font-weight="640" fill="#fff">Готово</text></g>
+        </svg>
+      </div>
+
+      <div class="sc">
+        <div class="tx"><b>Работал с AlmaU, ERG, <nobr>Astana Hub</nobr></b><span>И ещё с 26 организациями, список ниже</span></div>
+        <div class="reel" id="reel" aria-hidden="true"></div>
+      </div>
+
+      <div class="sc">
+        <div class="tx"><b>Напишите, что делаете вручную</b><span>Данные клиентов присылать не нужно</span></div>
+        <svg class="ar" viewBox="0 0 170 206" aria-hidden="true">
+          <g class="a" style="--i:200"><path d="M18 14h134a18 18 0 0 1 18 18v84a18 18 0 0 1-18 18h-2l12 14c-14 0-24-5-30-14H18a18 18 0 0 1-18-18V32a18 18 0 0 1 18-18z" fill="#2464FB"/></g>
+          <g font-size="15" font-weight="560" fill="#fff"><text class="a" style="--i:600" x="16" y="45">Каждую неделю</text><text class="a" style="--i:950" x="16" y="67">вручную сводим</text><text class="a" style="--i:1300" x="16" y="89">отчёт. Можно</text><text class="a" style="--i:1650" x="16" y="111">поручить ИИ?</text></g>
+          <g class="a" style="--i:2200"><circle cx="146" cy="178" r="22" fill="#fff"/><g class="fly"><path transform="translate(132 164) scale(1.150)" fill="#2464FB" d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></g></g>
+        </svg>
+      </div>
+    </div>
+    <div class="me" id="me">
+      <div class="me-top">
+        <img class="ava" src="a/ava.88b65df6.webp" width="108" height="108" alt="Портрет Ильяса Азелханова">
+        <h1>Ильяс Азелханов</h1>
+      </div>
+      <p class="role">DevRel в BCC HUB, Алматы</p>
+      <p class="about">Делаю продукты с ИИ и учу команды им пользоваться. До этого вёл проекты и преподавал в AlmaU.</p>
+      <div class="btns">
+        <a class="btn btn-ink" href="https://t.me/elazart?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%98%D0%BB%D1%8C%D1%8F%D1%81%21%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D0%B2%D0%B0%D1%88%D0%B5%D0%B9%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D1%8B.%20" target="_blank" rel="noopener" aria-label="Написать в Telegram"><svg><use href="#i-telegram"/></svg>Написать</a>
+        <a class="btn btn-soft" href="https://wa.me/77051097664?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%98%D0%BB%D1%8C%D1%8F%D1%81%21%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D0%B2%D0%B0%D1%88%D0%B5%D0%B9%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D1%8B.%20" target="_blank" rel="noopener"><svg><use href="#i-whatsapp"/></svg>WhatsApp</a>
+      </div>
+    </div>
+    <nav class="soc" aria-label="Соцсети">
+      <a href="https://t.me/elazart" target="_blank" rel="noopener" aria-label="Telegram"><svg><use href="#i-telegram"/></svg></a>
+      <a href="https://www.instagram.com/elazart/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-instagram"/></svg></a>
+      <a href="https://www.linkedin.com/in/elazart/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg></a>
+      <a href="https://www.threads.com/@elazart" target="_blank" rel="noopener" aria-label="Threads"><svg><use href="#i-threads"/></svg></a>
+      <a href="https://www.facebook.com/ElazArtist" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#i-facebook"/></svg></a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="grid">
+      <a class="tile wide team on-dark" href="https://elaz-ed.vercel.app/ilyas" target="_blank" rel="noopener">
+        <img class="ph" src="a/face.bfac0ef0.webp" width="394" height="394" alt="">
+        <i class="go"><svg><use href="#i-out"/></svg></i>
+        <b>Учу команды работать с ИИ</b>
+        <span class="s">Форматы: разбор процесса, практика для отдела, пилот приложения</span>
+      </a>
+    </div>
+
+    <section aria-labelledby="h-cases">
+      <h2 id="h-cases">Кейсы <svg aria-hidden="true"><use href="#i-down"/></svg></h2>
+      <div class="grid">
+        <button class="tile wide hack on-dark" data-d="hack">
+          <svg class="art" viewBox="0 0 400 224" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+            <g transform="translate(236 54) rotate(5 80 100)">
+              <rect width="150" height="196" rx="12" fill="#fff"/>
+              <text x="16" y="34" font-family="Geologica,sans-serif" font-weight="760" font-size="20" letter-spacing="-.8" fill="#0B1020">ТЗ</text>
+              <g fill="#D7DCE6"><rect x="16" y="50" width="112" height="7" rx="3.5"/><rect x="16" y="66" width="94" height="7" rx="3.5"/><rect x="16" y="90" width="118" height="7" rx="3.5"/><rect x="16" y="106" width="72" height="7" rx="3.5"/><rect x="16" y="130" width="104" height="7" rx="3.5"/><rect x="16" y="146" width="116" height="7" rx="3.5"/><rect x="16" y="162" width="60" height="7" rx="3.5"/></g>
+              <g class="m d1"><rect x="12" y="62" width="102" height="15" rx="5" fill="#2464FB" opacity=".28"/></g>
+              <g class="m d2"><rect x="12" y="102" width="80" height="15" rx="5" fill="#2464FB" opacity=".28"/></g>
+              <g class="m d3"><rect x="12" y="142" width="124" height="15" rx="5" fill="#2464FB" opacity=".28"/></g>
+              <rect class="scan" x="-6" y="44" width="162" height="3" rx="1.5" fill="#2464FB"/>
+              <g font-family="Geologica,sans-serif" font-weight="720" font-size="17" text-anchor="middle" fill="#fff">
+                <g class="q d1"><path d="M-14 54h22a10 10 0 0 1 10 10v10a10 10 0 0 1-10 10h-8l-8 8v-8h-6a10 10 0 0 1-10-10V64a10 10 0 0 1 10-10z" fill="#2464FB"/><text x="-3" y="75">?</text></g>
+                <g class="q d3"><path d="M104 104h22a10 10 0 0 1 10 10v10a10 10 0 0 1-10 10h-8l-8 8v-8h-6a10 10 0 0 1-10-10v-10a10 10 0 0 1 10-10z" fill="#2464FB"/><text x="115" y="125">?</text></g>
+              </g>
+            </g>
+          </svg>
+          <i class="go"><svg><use href="#i-plus"/></svg></i>
+          <b>ИИ ищет дыры в ТЗ</b>
+          <span class="s">Жюри хакатона <nobr>BCC HUB</nobr> и MNU</span>
+        </button>
+
+        <button class="tile tall dba on-dark" data-d="dba">
+          <svg class="art" viewBox="0 0 180 190" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <rect class="trk" x="28" y="64" width="124" height="66" rx="33"/>
+            <g class="knob"><circle cx="61" cy="97" r="26" fill="#2464FB"/><path transform="translate(46.500 82.500) scale(1.210)" d="M21 16v-2l-8-5V3.500a1.500 1.500 0 0 0-3 0V9l-8 5v2l8-2.500V19l-2 1.500V22l3.500-1 3.500 1v-1.500L13 19v-5.500z"/></g>
+          </svg>
+          <i class="go"><svg><use href="#i-plus"/></svg></i>
+          <b>Бизнес в авиарежиме</b>
+          <span class="s"><nobr>ИИ-агенты</nobr> на практике, программа DBA в AlmaU</span>
+        </button>
+
+        <button class="tile paper bab" data-d="babson">
+          <svg class="art" viewBox="0 0 180 156" preserveAspectRatio="xMinYMin meet" aria-hidden="true"><g fill="#D7DCE6"><circle cx="23" cy="22" r="5.500"/><circle cx="38" cy="22" r="5.500"/><circle cx="53" cy="22" r="5.500"/><circle cx="68" cy="22" r="5.500"/><circle cx="23" cy="37" r="5.500"/><circle cx="38" cy="37" r="5.500"/><circle class="w" cx="53" cy="37" r="5.500"/><circle cx="68" cy="37" r="5.500"/><circle cx="23" cy="52" r="5.500"/><circle class="w w2" cx="38" cy="52" r="5.500"/><circle cx="53" cy="52" r="5.500"/><circle cx="68" cy="52" r="5.500"/><circle cx="23" cy="67" r="5.500"/><circle cx="38" cy="67" r="5.500"/><circle cx="53" cy="67" r="5.500"/><circle cx="68" cy="67" r="5.500"/></g></svg>
+          <i class="go"><svg><use href="#i-plus"/></svg></i>
+          <b>2 из 16</b>
+          <span class="s">Жюри Babson Challenge, AlmaU</span>
+        </button>
+
+        <button class="tile course" data-d="course">
+          <svg class="art" viewBox="0 0 180 156" preserveAspectRatio="xMidYMin meet" aria-hidden="true" shape-rendering="crispEdges">
+            <g fill="#0B1020"><rect x="16" y="72" width="54" height="6"/><rect x="70" y="56" width="42" height="22"/></g>
+            <g class="coin" fill="#fff"><rect x="72" y="16" width="8" height="8"/><rect x="68" y="20" width="16" height="4"/><rect x="72" y="24" width="8" height="4"/></g>
+            <g class="hero"><g transform="translate(78 42)" fill="#fff"><rect x="4" y="0" width="18" height="10"/><rect x="0" y="10" width="26" height="12"/><rect x="4" y="22" width="6" height="8"/><rect x="16" y="22" width="6" height="8"/></g><g transform="translate(78 42)" fill="#0B1020"><rect x="14" y="4" width="4" height="4"/></g></g>
+          </svg>
+          <i class="go"><svg><use href="#i-plus"/></svg></i>
+          <b>Своя игра</b>
+          <span class="s" style="color:#0B1020">Курс по ИИ для студентов AlmaU</span>
+        </button>
+
+        <button class="tile wide bic shade on-dark big" data-d="bic">
+          <img class="ph" src="a/bic.f7a7efaa.webp" width="466" height="329" alt="" loading="lazy">
+          <i class="go"><svg><use href="#i-plus"/></svg></i>
+          <b>Big Ideas Camp</b>
+          <span class="s">Сначала участник, теперь наставник</span>
+        </button>
+
+        <button class="tile wide crack paper" data-d="crack">
+          <svg class="art" viewBox="0 0 400 228" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+            <path class="route" pathLength="1" d="M200 100C216 78 240 65 272 62C290 59 304 54 322 46" fill="none" stroke="#2464FB" stroke-width="3" stroke-linecap="round"/>
+            <g fill="#0B1020"><circle cx="200" cy="100" r="6.500"/><circle cx="272" cy="62" r="6.500"/><circle cx="322" cy="46" r="6.500"/></g>
+            <g fill="#4A5168" font-family="Geologica,sans-serif" font-size="13.500" font-weight="500"><text x="213" y="106">Ташкент</text><text x="278" y="84">Бишкек</text><text x="328" y="30" text-anchor="end">Алматы</text></g>
+          </svg>
+          <i class="go"><svg><use href="#i-plus"/></svg></i>
+          <b>360+</b>
+          <span class="s">участников кейс-чемпионата Crack It 2024. Я его координировал</span>
+        </button>
+      </div>
+      <div class="card">
+        <a class="row flat" href="https://almau.edu.kz/ru/sumjob-2025-konkurs-biznes-proektov-dlya-studentov-almau" target="_blank" rel="noopener"><span><strong>SumJob 2025, AlmaU</strong><em>Жюри конкурса студенческих бизнес-проектов</em></span><svg class="o" aria-hidden="true"><use href="#i-out"/></svg></a>
+        <a class="row flat" href="https://qagro.kz/2024/11/07/molodye-novatory-budushhee-uzhe-zdes/" target="_blank" rel="noopener"><span><strong>Qostanay Hub, 2024</strong><em>Жюри конкурса стартапов, финал на 19 проектов</em></span><svg class="o" aria-hidden="true"><use href="#i-out"/></svg></a>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-with">
+      <h2 id="h-with">Работал с <svg aria-hidden="true"><use href="#i-down"/></svg></h2>
+      <ul class="logos" id="logos"><li><img src="a/l-bcc-hub.9d1cb9b0.webp" alt="BCC HUB" loading="lazy"></li><li><img src="a/l-almau.ad644cfc.webp" alt="AlmaU" loading="lazy"></li><li><img src="a/l-astana-hub.3dcdbabd.webp" alt="Astana Hub" loading="lazy"></li><li><img src="a/l-nazarbayev-university.5658520e.webp" alt="Nazarbayev University" loading="lazy"></li><li><img src="a/l-erg.b2021a5c.webp" alt="ERG" loading="lazy"></li><li><img src="a/l-qazinnovations.ef157b2c.webp" alt="QazInnovations" loading="lazy"></li><li><img src="a/l-mars.0c75a294.webp" alt="MARS" loading="lazy"></li><li><img src="a/l-1fit.3db1a4c8.webp" alt="1FIT" loading="lazy"></li><li><img src="a/l-most-it-hub.97776520.webp" alt="MOST IT Hub" loading="lazy"></li><li><img src="a/l-atameken.20e2c169.webp" alt="НПП «Атамекен»" loading="lazy"></li><li><img src="a/l-enactus.6ba9e8d1.webp" alt="Enactus" loading="lazy"></li><li><img src="a/l-digitalbusiness.29b01f4f.webp" alt="DigitalBusiness.kz" loading="lazy"></li><li class="x"><img src="a/l-nur-otan.b4272b5b.webp" alt="Nur Otan" loading="lazy"></li><li class="x">QADAM</li><li class="x"><img src="a/l-ikomek.32126eac.webp" alt="iKOMEK 109" loading="lazy"></li><li class="x">Арт-студия MiA</li><li class="x"><img src="a/l-akcent.a9b5d1ec.webp" alt="Телевидение «Акцент»" loading="lazy"></li><li class="x"><img src="a/l-documentolog.ecbf4dd2.webp" alt="Documentolog" loading="lazy"></li><li class="x"><img src="a/l-baitursynov.33e26dfa.webp" alt="Байтурсынов университет" loading="lazy"></li><li class="x"><img src="a/l-toraighyrov.aa2234d1.webp" alt="Торайгыров университет" loading="lazy"></li><li class="x"><img src="a/l-saginov.70afbfd4.webp" alt="КарТУ им. Сагинова" loading="lazy"></li><li class="x"><img src="a/l-kineu.05c2f4e6.webp" alt="КИнЭУ" loading="lazy"></li><li class="x"><img src="a/l-ineu.e65012b4.webp" alt="ИнЭУ" loading="lazy"></li><li class="x"><img src="a/l-riu.8f0360a1.webp" alt="РИУ" loading="lazy"></li><li class="x"><img src="a/l-qmu.01647e03.webp" alt="КМУ" loading="lazy"></li><li class="x d"><img src="a/l-zhubanov.e5424d06.webp" alt="АРУ им. Жубанова" loading="lazy"></li><li class="x"><img src="a/l-isft.cd6b8047.webp" alt="ISFT" loading="lazy"></li><li class="x"><img src="a/l-hgtk.7df3e510.webp" alt="ХГТВК" loading="lazy"></li><li class="x"><img src="a/l-avpk.3a11951c.webp" alt="АВПК" loading="lazy"></li></ul>
+      <button class="more" id="more" aria-expanded="false" aria-controls="logos">Показать все 29</button>
+    </section>
+
+    <section aria-labelledby="h-own">
+      <h2 id="h-own">Свои проекты <svg aria-hidden="true"><use href="#i-down"/></svg></h2>
+      <div class="grid">
+        <a class="tile wide og on-dark big" href="https://t.me/elazart_bot?start=open_courses_start" target="_blank" rel="noopener">
+          <img class="p p1" src="a/og-home.19283026.webp" width="390" height="844" alt="" loading="lazy">
+          <img class="p p2" src="a/og-courses.3bda2ae6.webp" width="390" height="844" alt="" loading="lazy">
+          <i class="go"><svg><use href="#i-out"/></svg></i>
+          <b>OG CRE8R²</b>
+          <span class="s">Приложение в Telegram: ИИ на своих задачах, есть бесплатный старт</span>
+        </a>
+        <button class="tile wide vid big" data-d="studio">
+          <img src="a/studio.04a5a096.webp" width="684" height="366" alt="Пульт видеостудии" loading="lazy">
+          <span class="rw"><svg class="tl" viewBox="0 0 340 34" aria-hidden="true"><g class="cl" style="--n:0"><rect x="0" y="4" width="60" height="26" rx="8" fill="#6D2EE6"/></g><g class="cl" style="--n:1"><rect x="64" y="4" width="46" height="26" rx="8" fill="#8E4BF0"/></g><g class="cl" style="--n:2"><rect x="114" y="4" width="74" height="26" rx="8" fill="#6D2EE6"/></g><g class="cl" style="--n:3"><rect x="192" y="4" width="56" height="26" rx="8" fill="#B45AF2"/></g><g class="cl" style="--n:4"><rect x="252" y="4" width="88" height="26" rx="8" fill="#FF7A4D"/></g><g class="hd"><rect x="0" y="0" width="4" height="34" rx="2" fill="#0B1020"/></g></svg><i class="go"><svg><use href="#i-plus"/></svg></i></span>
+          <b>Видеостудия в чате</b>
+          <span class="s">MCP для монтажа: пишешь, какой ролик нужен, и получаешь готовое видео</span>
+        </button>
+        <button class="tile wide alip shade on-dark big" data-d="alippe">
+          <img class="ph" src="a/alippe.f4ed9e41.webp" width="584" height="387" alt="" loading="lazy">
+          <i class="go"><svg><use href="#i-plus"/></svg></i>
+          <b>WOW Alippe</b>
+          <span class="s">Азбука латиницы с дополненной реальностью</span>
+        </button>
+        <button class="tile wide arch on-dark big" data-d="arch">
+          <svg class="art" viewBox="0 0 400 196" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+            <g stroke="#fff" stroke-opacity=".13" stroke-width="1"><path d="M20 0V196"/><path d="M48 0V196"/><path d="M76 0V196"/><path d="M104 0V196"/><path d="M132 0V196"/><path d="M160 0V196"/><path d="M188 0V196"/><path d="M216 0V196"/><path d="M244 0V196"/><path d="M272 0V196"/><path d="M300 0V196"/><path d="M328 0V196"/><path d="M356 0V196"/><path d="M384 0V196"/><path d="M0 14H400"/><path d="M0 42H400"/><path d="M0 70H400"/><path d="M0 98H400"/><path d="M0 126H400"/><path d="M0 154H400"/><path d="M0 182H400"/></g>
+            <g transform="translate(314 158)" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M0 26 -84 -16 0 -58 84 -16Z" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.500" stroke-dasharray="5 5"/>
+              <g class="f"><path d="M0 10-52-16V-92L0-66Z" fill="#7A9DFF"/><path d="M0 10 52-16V-92L0-66Z" fill="#2464FB"/><path d="M0-66-52-92 0-118 52-92Z" fill="#fff"/><path d="M-40-70-28-64V-48L-40-54ZM-20-60-8-54V-38L-20-44ZM-40-42-28-36V-20L-40-26ZM-20-32-8-26V-10L-20-16ZM40-70 28-64V-48L40-54ZM20-60 8-54V-38L20-44ZM40-42 28-36V-20L40-26ZM20-32 8-26V-10L20-16Z" fill="#0B1020" fill-opacity=".75"/></g>
+              <g fill="none" stroke="#fff" stroke-width="2"><path class="bld" pathLength="1" d="M0 10-52-16V-92L0-66Z"/><path class="bld" pathLength="1" d="M0 10 52-16V-92L0-66Z"/><path class="bld" pathLength="1" d="M0-66-52-92 0-118 52-92Z"/></g>
+            </g>
+          </svg>
+          <i class="go"><svg><use href="#i-plus"/></svg></i>
+          <b>ARchitecKZ</b>
+          <span class="s">Наводишь телефон на чертёж и видишь здание</span>
+        </button>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-exp">
+      <h2 id="h-exp">Опыт <svg aria-hidden="true"><use href="#i-down"/></svg></h2>
+      <ol class="card">
+        <li class="row"><span class="y">2026</span><span><strong>BCC HUB</strong><em>DevRel, с августа 2026</em></span></li>
+        <li class="row"><span class="y">2021</span><span><strong>AlmaU</strong><em>Руководитель проектов и преподаватель, до 2026</em></span></li>
+        <li class="row"><span class="y">2018</span><span><strong>Региональный <nobr>Smart-центр</nobr>, Костанай</strong><em>Инженер-программист, до 2021</em></span></li>
+        <li class="row"><span class="y">Совет</span><span><strong>QazInnovations</strong><em>Член отраслевого совета</em></span></li>
+      </ol>
+      <div class="grid exp">
+        <div class="tile wide tv shade on-dark"><img class="ph" src="a/tv.3035458d.webp" width="525" height="392" alt="Ильяс за столом телестудии" loading="lazy"><b>Телевидение «Акцент»</b><span class="s">Корреспондент</span></div>
+        <div class="tile shade on-dark"><img class="ph" src="a/skills.9fec3bd5.webp" width="392" height="392" alt="Ильяс собирает сеть на WorldSkills" loading="lazy"><b>WorldSkills</b><span class="s">Участник, 2016</span></div>
+        <div class="tile shade on-dark"><img class="ph" src="a/piano.b4a65b20.webp" width="392" height="392" alt="Ильяс в детстве за пианино" loading="lazy"><b>За пианино</b><span class="s">Детство</span></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-cert">
+      <h2 id="h-cert">Сертификаты <svg aria-hidden="true"><use href="#i-down"/></svg></h2>
+      <div class="grid">
+        <div class="tile wide tv shade on-dark big" style="min-height:232px"><img class="ph" src="a/kpro.178679e1.webp" width="525" height="360" alt="Выпуск программы K-PRO, участники с сертификатами" loading="lazy"><b>K-PRO</b><span class="s">C-level management, 2024–2025</span></div>
+      </div>
+      <ul class="card">
+        <li class="row flat"><span><strong>Сертифицированный трекер</strong><em>Astana Hub и NURIS</em></span></li>
+        <li class="row flat"><span><strong>Middle Python Developer</strong><em>Skillbox</em></span><span class="t">2022–2023</span></li>
+        <li class="row flat"><span><strong>Магистр технических наук</strong><em>ИТ и робототехника, КРУ им. Байтурсынова</em></span><span class="t">2020–2022</span></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="h-media">
+      <h2 id="h-media">Медиа <svg aria-hidden="true"><use href="#i-down"/></svg></h2>
+      <div class="grid">
+        <a class="tile wide pod on-dark" href="https://www.youtube.com/watch?v=vSM-MnCl9QI" target="_blank" rel="noopener">
+          <svg class="art" viewBox="0 0 400 212" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g fill="#2464FB"><rect x="92" y="37.0" width="3.500" height="10.0" rx="1.750"/><rect x="99" y="23.3" width="3.500" height="37.4" rx="1.750"/><rect x="106" y="19.2" width="3.500" height="45.6" rx="1.750"/><rect x="113" y="15.9" width="3.500" height="52.2" rx="1.750"/><rect x="120" y="23.2" width="3.500" height="37.6" rx="1.750"/><rect x="127" y="32.2" width="3.500" height="19.6" rx="1.750"/><rect x="134" y="31.5" width="3.500" height="20.9" rx="1.750"/><rect x="141" y="33.2" width="3.500" height="17.6" rx="1.750"/><rect x="148" y="34.4" width="3.500" height="15.1" rx="1.750"/><rect x="155" y="26.9" width="3.500" height="30.2" rx="1.750"/><rect x="162" y="27.9" width="3.500" height="28.2" rx="1.750"/><rect x="169" y="33.9" width="3.500" height="16.2" rx="1.750"/><rect x="176" y="28.4" width="3.500" height="27.1" rx="1.750"/><rect x="183" y="21.5" width="3.500" height="40.9" rx="1.750"/><rect x="190" y="12.6" width="3.500" height="58.7" rx="1.750"/><rect x="197" y="15.5" width="3.500" height="52.9" rx="1.750"/><rect x="204" y="24.6" width="3.500" height="34.8" rx="1.750"/><rect x="211" y="31.1" width="3.500" height="21.7" rx="1.750"/><rect x="218" y="27.2" width="3.500" height="29.7" rx="1.750"/><rect x="225" y="25.2" width="3.500" height="33.6" rx="1.750"/><rect x="232" y="23.2" width="3.500" height="37.6" rx="1.750"/><rect x="239" y="29.9" width="3.500" height="24.1" rx="1.750"/><rect x="246" y="36.2" width="3.500" height="11.7" rx="1.750"/><rect x="253" y="33.3" width="3.500" height="17.4" rx="1.750"/><rect x="260" y="31.7" width="3.500" height="20.6" rx="1.750"/><rect x="267" y="22.5" width="3.500" height="39.0" rx="1.750"/><rect x="274" y="20.6" width="3.500" height="42.8" rx="1.750"/><rect x="281" y="23.6" width="3.500" height="36.7" rx="1.750"/><rect x="288" y="26.9" width="3.500" height="30.2" rx="1.750"/><rect x="295" y="29.8" width="3.500" height="24.4" rx="1.750"/><rect x="302" y="22.3" width="3.500" height="39.5" rx="1.750"/><rect x="309" y="14.0" width="3.500" height="56.0" rx="1.750"/><rect x="316" y="17.8" width="3.500" height="48.4" rx="1.750"/><rect x="323" y="26.7" width="3.500" height="30.6" rx="1.750"/><rect x="330" y="31.5" width="3.500" height="20.9" rx="1.750"/><rect x="337" y="31.7" width="3.500" height="20.5" rx="1.750"/><rect x="344" y="27.3" width="3.500" height="29.4" rx="1.750"/><rect x="351" y="32.3" width="3.500" height="19.3" rx="1.750"/><rect x="358" y="33.8" width="3.500" height="16.5" rx="1.750"/><rect x="365" y="29.1" width="3.500" height="25.8" rx="1.750"/><rect x="372" y="34.4" width="3.500" height="15.2" rx="1.750"/><rect x="379" y="29.2" width="3.500" height="25.5" rx="1.750"/><rect x="386" y="18.3" width="3.500" height="47.5" rx="1.750"/><rect x="393" y="16.6" width="3.500" height="50.8" rx="1.750"/></g></svg>
+          <i class="play"><svg viewBox="0 0 20 20"><path d="M4 2.500v15a1 1 0 0 0 1.500.900l12.500-7.500a1 1 0 0 0 0-1.800L5.500 1.600A1 1 0 0 0 4 2.500z" fill="currentColor"/></svg></i>
+          <b>На кого сейчас учиться и как ИИ меняет рынок труда</b>
+          <span class="s">Подкаст Digital Business, 1 час 38 минут</span>
+        </a>
+        <a class="tile paper vc" href="https://vc.ru/id5609043/2789376-ilyas-azelhanov-sochinenie-tvorchestva-i-tehnologiy" target="_blank" rel="noopener">
+          <i class="go"><svg><use href="#i-out"/></svg></i>
+          <b>Сочинение творчества и технологий</b><span class="s">Статья на vc.ru</span>
+        </a>
+        <a class="tile paper alm" href="https://www.youtube.com/watch?v=Yi3svDNioVQ" target="_blank" rel="noopener">
+          <i class="go"><svg><use href="#i-out"/></svg></i>
+          <b>Интервью за 48 секунд</b><span class="s">AlmaU, 2023, YouTube</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="cta" id="cta">
+      <b>Расскажите о вашей задаче</b>
+      <p>Напишите, что команда делает вручную и сколько это занимает. Файлы и данные клиентов присылать не нужно.</p>
+      <div class="btns">
+        <a class="btn btn-w" href="https://t.me/elazart?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%98%D0%BB%D1%8C%D1%8F%D1%81%21%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D0%B2%D0%B0%D1%88%D0%B5%D0%B9%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D1%8B.%20" target="_blank" rel="noopener"><svg><use href="#i-telegram"/></svg>Написать в Telegram</a>
+        <a class="btn btn-soft" href="https://wa.me/77051097664?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%98%D0%BB%D1%8C%D1%8F%D1%81%21%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D0%B2%D0%B0%D1%88%D0%B5%D0%B9%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D1%8B.%20" target="_blank" rel="noopener"><svg><use href="#i-whatsapp"/></svg>Написать в WhatsApp</a>
+      </div>
+    </section>
+  </main>
+  <footer><svg viewBox="90 0 762 446" aria-hidden="true"><path fill="currentColor" d="M342.43,192.6l-30.94,57.57-34.1,62.91-69.53,124.13c-3.45,6.16-9.51,8.15-16.24,8.13l-77.74-.25c-1.77,0-3.35-.87-4.11-1.55-.91-.81-2.04-3.76-1.12-5.45l44.9-82.23,80.16-146.66L344.55.07l68.69-.05,37.54,60.86,77.69,127.46-51.86,39.98-20.1,15.04-58.72-100.39-15.44-26.28-39.92,75.91Z"/><path fill="#2464FB" d="M257.6,445.22c-8.39-.02-14.83-5.26-17.55-12.16-3.1-7.87-.98-16.31,5.81-21.67l9.46-7.46,29.07-20.08,119.38-85.13,29.53-21.88c68.39-50.66,135.14-102.42,200.49-156.91l37.5-32.6-179.84-.2L437.66.05l359.21-.05c13.35,1.66,24.81,8.63,31.73,19.31,13.02,20.09,6.57,43.02-11.59,56.96l-35.89,29.98-29.85,24.29-89.59,71.25-134.53,104.28c-59.91,46.44-121.53,89.75-185.42,130.11-10.17,6.43-20.24,9.17-32.27,9.15l-51.87-.1Z"/><polygon fill="currentColor" points="850.28 445.12 572.57 445.13 507.33 336.36 561.63 295.62 583.57 278.79 643.08 377.2 810.38 377.09 836.85 421.25 850.28 445.12"/></svg><span>Ильяс Азелханов, Алматы, 2026</span></footer>
+</div>
+
+<a class="dock" id="dock" href="https://t.me/elazart?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%98%D0%BB%D1%8C%D1%8F%D1%81%21%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D0%B2%D0%B0%D1%88%D0%B5%D0%B9%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D1%8B.%20" target="_blank" rel="noopener"><img src="a/ava.88b65df6.webp" width="44" height="44" alt="">Написать Ильясу</a>
+
+<dialog id="dlg" aria-labelledby="dlg-t"><div id="dlg-b"></div><button class="x-btn" id="dlg-x" aria-label="Закрыть"><svg><use href="#i-x"/></svg></button></dialog>
+
+<template id="s-hack"><div class="sh"><h3 id="dlg-t">Финтех-хакатон BCC HUB и MNU</h3><p>В финале 12 студенческих команд показали ИИ-агентов, которые проверяют техническое задание. Агент находит пробелы в требованиях и формулирует вопросы автору.</p><dl><div><dt>Роль</dt><dd>Жюри финала</dd></div><div><dt>Когда</dt><dd>Декабрь 2026</dd></div></dl><div class="ln"><a class="btn btn-ink" href="https://www.instagram.com/p/DgrndRuAquR/" target="_blank" rel="noopener">Пост в Instagram</a><a class="btn btn-soft" href="https://bcchubagents.mnu.kz/" target="_blank" rel="noopener">Сайт хакатона</a></div></div></template>
+<template id="s-dba"><div class="sh"><h3 id="dlg-t">Что остановится, если вы на три часа включите авиарежим?</h3><p>Провёл практику для слушателей DBA в AlmaU. С предпринимателями и руководителями разбирали, как оцифровать процессы компании и собрать своих ИИ-агентов. Пример: задачу закрываем только после подтверждения клиента. Агент проверяет переписку, напоминает ответственному и подключает руководителя, если срок под угрозой.</p><dl><div><dt>Роль</dt><dd>Ведущий занятия</dd></div><div><dt>Когда</dt><dd>Декабрь 2026</dd></div></dl><div class="ln"><a class="btn btn-ink" href="https://ru.linkedin.com/posts/elazart_%D0%B8%D0%B8%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D1%8B-%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0-dba-activity-7538445686627827712-0fZL" target="_blank" rel="noopener">Пост в LinkedIn</a></div></div></template>
+<template id="s-babson"><div class="sh"><h3 id="dlg-t">Babson Global Student Challenge</h3><p>Локальный финал международного конкурса прошёл в AlmaU. Из 16 студенческих команд жюри выбрало две, NovaLab и Kömek. Они представляют университет на глобальном этапе.</p><dl><div><dt>Роль</dt><dd>Член жюри, руководитель проектов AlmaU</dd></div><div><dt>Когда</dt><dd>Март 2026</dd></div></dl><div class="ln"><a class="btn btn-ink" href="https://almau.edu.kz/ru/itogi-lokalnogo-etapa-babson-global-student-challenge-2026-v-almau" target="_blank" rel="noopener">Итоги на сайте AlmaU</a></div></div></template>
+<template id="s-course"><div class="sh"><h3 id="dlg-t">За несколько дней от рутины до своей игры</h3><p>Практический курс по ИИ для студентов AlmaU, провели вдвоём с Аружан Каримовой. Начали с автоматизации и агентов, дальше были фото, видео и маркетинг. В финале студенты собирали игру в Claude Code.</p><dl><div><dt>Роль</dt><dd>Ведущий вместе с Аружан Каримовой</dd></div><div><dt>Когда</dt><dd>Декабрь 2026</dd></div></dl><div class="ln"><a class="btn btn-ink" href="https://ru.linkedin.com/posts/elazart_%D0%BA%D0%B0%D0%B6%D0%B4%D1%8B%D0%B9-%D0%B4%D0%B5%D0%BD%D1%8C-%D0%BA%D1%83%D1%80%D1%81%D0%B0-%D0%B2-almau-%D0%B1%D1%8B%D0%BB-%D0%BF%D0%BE%D1%81%D0%B2%D1%8F%D1%89%D1%91%D0%BD-%D0%BE%D1%82%D0%B4%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9-activity-7534880531323228161-F0lS" target="_blank" rel="noopener">Пост в LinkedIn</a></div></div></template>
+<template id="s-bic"><div class="sh"><h3 id="dlg-t">Big Ideas Camp</h3><p>Лагерь студенческого предпринимательства, который поддерживает ERG. Сначала прошёл его сам, потом вернулся наставником. В 2025 году вместе с Динарой Ауелбековой сопровождал команду Enactus STU из Карагандинского технического университета, она вошла в число финалистов.</p><dl><div><dt>Роль</dt><dd>Наставник</dd></div><div><dt>С ERG</dt><dd>С 2018 года</dd></div></dl><div class="ln"><a class="btn btn-ink" href="https://hearings.ndbecology.gov.kz/Public/PubHearings/LoadFile/245045" target="_blank" rel="noopener">Газета «Магнетит», PDF</a><a class="btn btn-soft" href="https://vnedra.ru/2021/12/15/kak-metallurgicheskaya-kompaniya-rastit-predprinimatelej-v-vuzah" target="_blank" rel="noopener">Статья о проекте</a></div></div></template>
+<template id="s-crack"><div class="sh"><h3 id="dlg-t">Crack It 2024</h3><p>Международный кейс-чемпионат: 90 команд, больше 360 участников из школ и университетов Алматы, Бишкека и Ташкента. Они решали задачи казахстанских компаний, среди которых IZI, KazBeef и ZARDOZI.</p><dl><div><dt>Роль</dt><dd>Координатор чемпионата</dd></div><div><dt>Когда</dt><dd>Апрель 2024</dd></div></dl><div class="ln"><a class="btn btn-ink" href="https://almau.edu.kz/ru/v-almau-proshel-krupnyj-mezhdunarodnyj-kejs-chempionat-crack-it" target="_blank" rel="noopener">Статья на сайте AlmaU</a></div></div></template>
+<template id="s-studio"><div class="sh"><h3 id="dlg-t">Видеостудия в чате</h3><p>MCP-сервер, который монтирует видео на твоём компьютере. Пишешь в чат обычными словами, а студия убирает паузы и оговорки, ставит субтитры, музыку и переходы, режет вебинар на короткие ролики. Стиль, шрифты и эффекты настраиваются мышкой в пульте.</p><dl><div><dt>Где</dt><dd>Codex, Claude Code, Antigravity</dd></div><div><dt>Система</dt><dd>Windows 10–11, версия для Mac готовится</dd></div></dl><div class="ln"><a class="btn btn-ink" href="https://github.com/ilyasazelkhanov-hash/video-montage" target="_blank" rel="noopener">Открыть на GitHub</a><a class="btn btn-soft" href="https://t.me/OGCRE8R" target="_blank" rel="noopener">Обновления в @OGCRE8R</a></div></div></template>
+<template id="s-alippe"><div class="sh"><h3 id="dlg-t">WOW Alippe</h3><p>Азбука латиницы с дополненной реальностью. Проект появился в период перехода Казахстана на латиницу. На фото показываю азбуку со сцены.</p><div class="ln"><a class="btn btn-ink" href="https://vc.ru/id5609043/2789376-ilyas-azelhanov-sochinenie-tvorchestva-i-tehnologiy" target="_blank" rel="noopener">Подробнее на vc.ru</a></div></div></template>
+<template id="s-arch"><div class="sh"><h3 id="dlg-t">ARchitecKZ</h3><p>Первый стартап: программа показывает здание в 3D, когда наводишь камеру на его чертёж. Потом рассказывал о нём студентам на Big Ideas Camp.</p><div class="ln"><a class="btn btn-ink" href="https://vnedra.ru/2021/12/15/kak-metallurgicheskaya-kompaniya-rastit-predprinimatelej-v-vuzah" target="_blank" rel="noopener">Статья о Big Ideas Camp</a><a class="btn btn-soft" href="https://vc.ru/id5609043/2789376-ilyas-azelhanov-sochinenie-tvorchestva-i-tehnologiy" target="_blank" rel="noopener">Подробнее на vc.ru</a></div></div></template>
+
+
+<script>
+(function(){
+  var d=document,root=d.documentElement,$=function(i){return d.getElementById(i)};
+  // Рисунки в плитках проигрываются один раз при появлении
+  var art=d.querySelectorAll('.hack,.dba,.bab,.course,.crack,.arch,.vid');
+  if('IntersectionObserver' in window){
+    root.classList.add('js');
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.45});
+    art.forEach(function(t){io.observe(t)});
+    // Кнопка «Написать» видна, пока на экране нет ни карточки, ни финального блока
+    var seen={me:true,cta:false},dock=$('dock');
+    var io2=new IntersectionObserver(function(es){es.forEach(function(e){seen[e.target.id]=e.isIntersecting});dock.classList.toggle('show',!seen.me&&!seen.cta)});
+    io2.observe($('me'));io2.observe($('cta'));
+  }
+  // Баннер: шесть экранов по кругу, как сторис
+  (function(){
+    var c=$('cover'),sc=c.querySelectorAll('.sc'),sg=$('segs').children,n=sc.length,cur=0,user=false,off=false,hold=false;
+    var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Лента логотипов берёт картинки из раздела «Работал с»
+    var reel=$('reel'),im=[].slice.call(d.querySelectorAll('#logos li:not(.d) img'),0,12);
+    [0,1].forEach(function(k){var col=d.createElement('div');[0,1].forEach(function(){im.forEach(function(x,i){if(i%2===k){var w=d.createElement('span'),g=new Image();g.src=x.src;g.alt='';w.appendChild(g);col.appendChild(w)}})});reel.appendChild(col)});
+    function halt(){c.classList.toggle('halt',user||off||hold)}
+    function show(i){
+      cur=(i+n)%n;
+      for(var k=0;k<n;k++){sc[k].classList.toggle('on',k===cur);sg[k].className=k<cur?'done':'';}
+      void c.offsetWidth;
+      sg[cur].className=calm?'done':'now';
+      c.classList.toggle('docked',cur>0);c.classList.add('live');
+    }
+    $('segs').addEventListener('animationend',function(e){if(e.animationName==='seg')show(cur+1)});
+    var pz=$('pz'),t0=0;
+    if(!calm){pz.hidden=false;pz.addEventListener('click',function(){user=!user;pz.setAttribute('aria-label',user?'Продолжить показ':'Остановить показ');halt()})}
+    [['prev',-1],['next',1]].forEach(function(a){
+      var b=$(a[0]);b.hidden=false;
+      b.addEventListener('pointerdown',function(){t0=Date.now();hold=true;halt()});
+      ['pointerup','pointercancel','pointerleave'].forEach(function(ev){b.addEventListener(ev,function(){hold=false;halt()})});
+      b.addEventListener('click',function(e){if(e.detail&&Date.now()-t0>350)return;show(cur+a[1])});
+      b.addEventListener('contextmenu',function(e){e.preventDefault()});
+    });
+    if('IntersectionObserver' in window)new IntersectionObserver(function(e){off=!e[0].isIntersecting;halt()}).observe(c);
+    if(calm)show(1);
+  })();
+  // Подробности кейса
+  var dlg=$('dlg'),body=$('dlg-b');
+  d.querySelectorAll('[data-d]').forEach(function(b){
+    b.setAttribute('aria-haspopup','dialog');
+    b.addEventListener('click',function(){
+      body.replaceChildren($('s-'+b.dataset.d).content.cloneNode(true));
+      dlg.showModal();dlg.scrollTop=0;root.style.overflow='hidden';
+    });
+  });
+  dlg.addEventListener('close',function(){root.style.overflow=''});
+  $('dlg-x').addEventListener('click',function(){dlg.close()});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+  // Все партнёры
+  var more=$('more');
+  more.addEventListener('click',function(){
+    var all=$('logos').classList.toggle('all');
+    more.setAttribute('aria-expanded',all);more.textContent=all?'Свернуть':'Показать все 29';
+  });
+})();
+</script>
+</body>
+</html>
