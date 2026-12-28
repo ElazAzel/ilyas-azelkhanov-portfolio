@@ -93,7 +93,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;text-align:
 .sc.on .fly{animation:fly .7s 3.3s cubic-bezier(.5,0,.8,.4) both}
 @keyframes fly{to{transform:translate(70px,-90px);opacity:0}}
 .reel{position:absolute;right:var(--side);top:-12px;width:43%;max-width:186px;height:262px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:8px;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 76%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 76%,transparent)}
-.reel div{display:grid;gap:8px;align-content:start;animation:roll 15s linear infinite}
+.reel div{display:grid;gap:8px;align-content:start;animation:roll 32s linear infinite}
 .reel div+div{animation-direction:reverse}
 @keyframes roll{to{transform:translateY(calc(-50% - 4px))}}
 .reel span{display:grid;place-items:center;height:56px;border-radius:14px;background:#fff;padding:8px}
@@ -171,6 +171,17 @@ a.row .o{width:14px;height:14px;color:var(--slate);align-self:center}
 .logos li.d{background:#14285a}
 .logos li.x{display:none}
 .logos.all li.x{display:grid}
+/* Бегущие ряды: список остаётся в разметке для чтения с экрана */
+.logos.belted{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+.belt{display:grid;gap:8px;overflow:hidden}
+.belt div{display:flex;width:max-content;animation:belt 44s linear infinite}
+.belt div:nth-child(2){animation-direction:reverse;animation-duration:52s}
+.belt span{flex:none;width:118px;height:78px;margin-right:8px;border-radius:18px;background:#fff;display:grid;place-items:center;padding:10px;text-align:center;font-weight:600;font-size:13.5px;line-height:1.15}
+.belt span.d{background:#14285a}
+.belt img{max-width:100%;max-height:44px;width:auto;height:auto;object-fit:contain}
+.belt.off div{animation-play-state:paused}
+@keyframes belt{to{transform:translateX(-50%)}}
+a.row.pr{grid-template-columns:62px 1fr auto}
 .more{display:block;width:calc(100% - var(--side)*2);margin:10px var(--side) 0;min-height:50px;border-radius:999px;background:var(--paper);font-weight:600;font-size:15px;text-align:center}
 
 /* Проекты */
@@ -526,14 +537,20 @@ dialog[open]{animation:up .28s cubic-bezier(.2,.8,.2,1)}
           <b>На кого сейчас учиться и как ИИ меняет рынок труда</b>
           <span class="s">Подкаст Digital Business, 1 час 38 минут</span>
         </a>
-        <a class="tile paper vc" href="https://vc.ru/id5609043/2789376-ilyas-azelhanov-sochinenie-tvorchestva-i-tehnologiy" target="_blank" rel="noopener">
+        <a class="tile paper vc" href="https://vnedra.ru/2021/12/15/kak-metallurgicheskaya-kompaniya-rastit-predprinimatelej-v-vuzah" target="_blank" rel="noopener">
           <i class="go"><svg><use href="#i-out"/></svg></i>
-          <b>Сочинение творчества и технологий</b><span class="s">Статья на vc.ru</span>
+          <b>Как компания растит предпринимателей в вузах</b><span class="s">vnedra.ru, 2021</span>
         </a>
         <a class="tile paper alm" href="https://www.youtube.com/watch?v=Yi3svDNioVQ" target="_blank" rel="noopener">
           <i class="go"><svg><use href="#i-out"/></svg></i>
           <b>Интервью за 48 секунд</b><span class="s">AlmaU, 2023, YouTube</span>
         </a>
+      </div>
+      <div class="card">
+        <a class="row pr" href="https://digitalbusiness.kz/2025-04-04/ne-romantiziruyte-it-chestniy-razgovor-ob-onlayn-obrazovanii-i-karere-v-kazahstane/" target="_blank" rel="noopener"><span class="y">2025</span><span><strong>Что будет с рынком труда Казахстана в эпоху ИИ</strong><em>Digital Business, текст подкаста</em></span><svg class="o" aria-hidden="true"><use href="#i-out"/></svg></a>
+        <a class="row pr" href="https://www.ceeman.org/news/almau-hosted-a-major-international-crack-it-case-championship" target="_blank" rel="noopener"><span class="y">2024</span><span><strong>AlmaU провёл чемпионат Crack It</strong><em>CEEMAN, на английском</em></span><svg class="o" aria-hidden="true"><use href="#i-out"/></svg></a>
+        <a class="row pr" href="https://alau.kz/55-biznes-proektov-prezentovali-v-palate-predprinimatelej-atameken/" target="_blank" rel="noopener"><span class="y">2019</span><span><strong>55 бизнес-проектов презентовали в «Атамекене»</strong><em>alau.kz</em></span><svg class="o" aria-hidden="true"><use href="#i-out"/></svg></a>
+        <a class="row pr" href="https://kstnews.kz/newspaper/49680/" target="_blank" rel="noopener"><span class="y">2019</span><span><strong>Наука – всем!</strong><em>Костанайские новости</em></span><svg class="o" aria-hidden="true"><use href="#i-out"/></svg></a>
       </div>
     </section>
 
@@ -560,7 +577,7 @@ dialog[open]{animation:up .28s cubic-bezier(.2,.8,.2,1)}
 <template id="s-bic"><div class="sh"><h3 id="dlg-t">Big Ideas Camp</h3><p>Лагерь студенческого предпринимательства, который поддерживает ERG. Сначала прошёл его сам, потом вернулся наставником. В 2025 году вместе с Динарой Ауелбековой сопровождал команду Enactus STU из Карагандинского технического университета, она вошла в число финалистов.</p><dl><div><dt>Роль</dt><dd>Наставник</dd></div><div><dt>С ERG</dt><dd>С 2018 года</dd></div></dl><div class="ln"><a class="btn btn-ink" href="https://hearings.ndbecology.gov.kz/Public/PubHearings/LoadFile/245045" target="_blank" rel="noopener">Газета «Магнетит», PDF</a><a class="btn btn-soft" href="https://vnedra.ru/2021/12/15/kak-metallurgicheskaya-kompaniya-rastit-predprinimatelej-v-vuzah" target="_blank" rel="noopener">Статья о проекте</a></div></div></template>
 <template id="s-crack"><div class="sh"><h3 id="dlg-t">Crack It 2024</h3><p>Международный кейс-чемпионат: 90 команд, больше 360 участников из школ и университетов Алматы, Бишкека и Ташкента. Они решали задачи казахстанских компаний, среди которых IZI, KazBeef и ZARDOZI.</p><dl><div><dt>Роль</dt><dd>Координатор чемпионата</dd></div><div><dt>Когда</dt><dd>Апрель 2024</dd></div></dl><div class="ln"><a class="btn btn-ink" href="https://almau.edu.kz/ru/v-almau-proshel-krupnyj-mezhdunarodnyj-kejs-chempionat-crack-it" target="_blank" rel="noopener">Статья на сайте AlmaU</a></div></div></template>
 <template id="s-studio"><div class="sh"><h3 id="dlg-t">Видеостудия в чате</h3><p>MCP-сервер, который монтирует видео на твоём компьютере. Пишешь в чат обычными словами, а студия убирает паузы и оговорки, ставит субтитры, музыку и переходы, режет вебинар на короткие ролики. Стиль, шрифты и эффекты настраиваются мышкой в пульте.</p><dl><div><dt>Где</dt><dd>Codex, Claude Code, Antigravity</dd></div><div><dt>Система</dt><dd>Windows 10–11, версия для Mac готовится</dd></div></dl><div class="ln"><a class="btn btn-ink" href="https://github.com/ilyasazelkhanov-hash/video-montage" target="_blank" rel="noopener">Открыть на GitHub</a><a class="btn btn-soft" href="https://t.me/OGCRE8R" target="_blank" rel="noopener">Обновления в @OGCRE8R</a></div></div></template>
-<template id="s-alippe"><div class="sh"><h3 id="dlg-t">WOW Alippe</h3><p>Азбука латиницы с дополненной реальностью. Проект появился в период перехода Казахстана на латиницу. На фото показываю азбуку со сцены.</p><div class="ln"><a class="btn btn-ink" href="https://vc.ru/id5609043/2789376-ilyas-azelhanov-sochinenie-tvorchestva-i-tehnologiy" target="_blank" rel="noopener">Подробнее на vc.ru</a></div></div></template>
+<template id="s-alippe"><div class="sh"><h3 id="dlg-t">WOW Alippe</h3><p>Азбука латиницы с дополненной реальностью. Проект появился в период перехода Казахстана на латиницу. На фото показываю азбуку со сцены.</p><div class="ln"><a class="btn btn-ink" href="https://alau.kz/55-biznes-proektov-prezentovali-v-palate-predprinimatelej-atameken/" target="_blank" rel="noopener">Статья на alau.kz</a><a class="btn btn-soft" href="https://vnedra.ru/2021/12/15/kak-metallurgicheskaya-kompaniya-rastit-predprinimatelej-v-vuzah" target="_blank" rel="noopener">Статья на vnedra.ru</a></div></div></template>
 <template id="s-arch"><div class="sh"><h3 id="dlg-t">ARchitecKZ</h3><p>Первый стартап: программа показывает здание в 3D, когда наводишь камеру на его чертёж. Потом рассказывал о нём студентам на Big Ideas Camp.</p><div class="ln"><a class="btn btn-ink" href="https://vnedra.ru/2021/12/15/kak-metallurgicheskaya-kompaniya-rastit-predprinimatelej-v-vuzah" target="_blank" rel="noopener">Статья о Big Ideas Camp</a><a class="btn btn-soft" href="https://vc.ru/id5609043/2789376-ilyas-azelhanov-sochinenie-tvorchestva-i-tehnologiy" target="_blank" rel="noopener">Подробнее на vc.ru</a></div></div></template>
 
 
@@ -583,7 +600,7 @@ dialog[open]{animation:up .28s cubic-bezier(.2,.8,.2,1)}
     var c=$('cover'),sc=c.querySelectorAll('.sc'),sg=$('segs').children,n=sc.length,cur=0,user=false,off=false,hold=false;
     var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
     // Лента логотипов берёт картинки из раздела «Работал с»
-    var reel=$('reel'),im=[].slice.call(d.querySelectorAll('#logos li:not(.d) img'),0,12);
+    var reel=$('reel'),im=[].slice.call(d.querySelectorAll('#logos li:not(.d) img'));
     [0,1].forEach(function(k){var col=d.createElement('div');[0,1].forEach(function(){im.forEach(function(x,i){if(i%2===k){var w=d.createElement('span'),g=new Image();g.src=x.src;g.alt='';w.appendChild(g);col.appendChild(w)}})});reel.appendChild(col)});
     function halt(){c.classList.toggle('halt',user||off||hold)}
     function show(i){
@@ -618,12 +635,35 @@ dialog[open]{animation:up .28s cubic-bezier(.2,.8,.2,1)}
   dlg.addEventListener('close',function(){root.style.overflow=''});
   $('dlg-x').addEventListener('click',function(){dlg.close()});
   dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
-  // Все партнёры
-  var more=$('more');
-  more.addEventListener('click',function(){
-    var all=$('logos').classList.toggle('all');
-    more.setAttribute('aria-expanded',all);more.textContent=all?'Свернуть':'Показать все 29';
-  });
+  // Все партнёры: три бегущих ряда, кнопка раскрывает неподвижный список
+  (function(){
+    var more=$('more'),ul=$('logos'),li=[].slice.call(ul.children),belt=null;
+    var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var closed=calm?'Показать все '+li.length:'Показать списком';
+    if(!calm){
+      belt=d.createElement('div');belt.className='belt off';belt.setAttribute('aria-hidden','true');
+      [0,1,2].forEach(function(r){
+        var line=d.createElement('div');
+        [0,1].forEach(function(){li.forEach(function(x,i){
+          if(i%3!==r)return;
+          var c=d.createElement('span');c.innerHTML=x.innerHTML;
+          if(x.classList.contains('d'))c.className='d';
+          var g=c.querySelector('img');if(g){g.alt='';g.loading='eager'}
+          line.appendChild(c);
+        })});
+        belt.appendChild(line);
+      });
+      ul.parentNode.insertBefore(belt,ul);ul.classList.add('belted','all');more.textContent=closed;
+      if('IntersectionObserver' in window)new IntersectionObserver(function(e){belt.classList.toggle('off',!e[0].isIntersecting)}).observe(belt);
+      else belt.classList.remove('off');
+    }
+    more.addEventListener('click',function(){
+      var open=more.getAttribute('aria-expanded')!=='true';
+      if(belt){belt.style.display=open?'none':'';ul.classList.toggle('belted',!open)}
+      else ul.classList.toggle('all',open);
+      more.setAttribute('aria-expanded',open);more.textContent=open?'Свернуть':closed;
+    });
+  })();
 })();
 </script>
 </body>
