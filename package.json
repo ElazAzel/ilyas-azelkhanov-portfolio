@@ -7,7 +7,9 @@
   "scripts": {
     "dev": "next dev",
     "preview": "node scripts/preview.mjs",
-    "build": "node scripts/generate-sculptures.mjs && next build && node scripts/finalize-export.mjs",
+    "build:bio": "node scripts/build-bio.mjs",
+    "check:bio": "node scripts/check-bio.mjs",
+    "build": "node scripts/build-bio.mjs && node scripts/generate-sculptures.mjs && next build && node scripts/finalize-export.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "tsc --noEmit",
     "tokens": "node scripts/tokens.mjs",
