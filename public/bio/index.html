@@ -73,7 +73,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;text-align:
 .sc{position:absolute;left:0;right:0;top:calc(72px + env(safe-area-inset-top,0px));height:206px;visibility:hidden;opacity:0;transition:opacity .25s,visibility 0s .25s}
 .sc.on{visibility:visible;opacity:1;transition:opacity .25s}
 .sc0{top:env(safe-area-inset-top,0px);height:312px;background:var(--night)}
-.sc0 img{position:absolute;left:54%;top:52px;width:330px;height:auto;max-width:none;transform:translateX(-50%)}
+.sc0 img,.sc0 canvas{position:absolute;left:54%;top:52px;width:330px;height:auto;max-width:none;transform:translateX(-50%)}
 .sc .tx{position:absolute;left:calc(var(--side) + 12px);top:0;width:45.5%}
 .sc .tx b{display:block;font-size:clamp(22px,6.3vw,27px);line-height:1.04;font-weight:740;letter-spacing:-.04em}
 .sc .tx span{display:block;margin-top:9px;font-size:14px;line-height:1.32;color:#D5DEF7}
@@ -271,6 +271,21 @@ dialog[open]{animation:up .28s cubic-bezier(.2,.8,.2,1)}
 .bld{stroke-dasharray:1;stroke-dashoffset:0}
 .js .arch .bld{stroke-dashoffset:1}.js .arch.on .bld{stroke-dashoffset:0;transition:stroke-dashoffset 1.6s .2s ease-out}
 .js .arch .f{opacity:0}.js .arch.on .f{opacity:1;transition:opacity .6s 1.5s}
+
+/* Повтор: .re мягко возвращает рисунок к началу, потом снова .on */
+@keyframes fo{from{opacity:1}to{opacity:0}}
+@keyframes fi{from{opacity:0}}
+@keyframes hdb{from{transform:translateX(206px)}to{transform:none}}
+.js .hack.re .m,.js .hack.re .q,.js .course.re .hero{animation:fo .4s both}
+.js .dba.re .knob{transition:transform .45s cubic-bezier(.4,0,.2,1)}.js .dba.re .trk{transition:fill .45s}
+.js .bab.re .w{transition:fill .4s}
+.js .course.re .coin{opacity:0}
+.js .course.lp.on .hero{animation:hop 1.5s .4s steps(12) both,fi .3s backwards}
+.js .course.lp.on .coin{animation:coin .3s 1.55s forwards,fi .3s backwards}
+.js .crack.re .route,.js .arch.re .bld{stroke-dashoffset:0;opacity:0;transition:opacity .4s}
+.js .arch.re .f{opacity:0;transition:opacity .4s}
+.js .vid.re .cl{transition:transform .4s cubic-bezier(.4,0,.2,1)}
+.js .vid.re .hd{animation:hdb .45s ease-in-out both}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -588,12 +603,24 @@ dialog[open]{animation:up .28s cubic-bezier(.2,.8,.2,1)}
 <script>
 (function(){
   var d=document,root=d.documentElement,$=function(i){return d.getElementById(i)};
-  // Рисунки в плитках проигрываются один раз при появлении
+  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Рисунки в плитках идут по кругу, пока плитка на экране; уходя с него, останавливаются на готовом рисунке
+  var len={hack:2400,dba:1000,bab:1600,course:1900,crack:1600,arch:2100,vid:3700};
+  function loop(t){
+    var vis=false,run=false,ms=0,k;
+    for(k in len)if(t.classList.contains(k))ms=len[k];
+    function play(){t.classList.remove('re');void t.offsetWidth;t.classList.add('on');setTimeout(back,ms+1800)}
+    function back(){if(!vis){run=false;return}t.classList.add('lp','re');t.classList.remove('on');setTimeout(play,480)}
+    return function(v){vis=v;if(!v||run)return;run=true;if(t.classList.contains('on'))setTimeout(back,300);else play()};
+  }
   var art=d.querySelectorAll('.hack,.dba,.bab,.course,.crack,.arch,.vid');
   if('IntersectionObserver' in window){
     root.classList.add('js');
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.45});
-    art.forEach(function(t){io.observe(t)});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(!still)e.target._loop(e.isIntersecting);
+      else if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}
+    })},{threshold:.45});
+    art.forEach(function(t){t._loop=loop(t);io.observe(t)});
     // Кнопка «Написать» видна, пока на экране нет ни карточки, ни финального блока
     var seen={me:true,cta:false},dock=$('dock');
     var io2=new IntersectionObserver(function(es){es.forEach(function(e){seen[e.target.id]=e.isIntersecting});dock.classList.toggle('show',!seen.me&&!seen.cta)});
@@ -607,8 +634,44 @@ dialog[open]{animation:up .28s cubic-bezier(.2,.8,.2,1)}
     var reel=$('reel'),im=[].slice.call(d.querySelectorAll('#logos li:not(.d) img'));
     [0,1].forEach(function(k){var col=d.createElement('div');[0,1].forEach(function(){im.forEach(function(x,i){if(i%2===k){var w=d.createElement('span'),g=new Image();g.src=x.src;g.alt='';w.appendChild(g);col.appendChild(w)}})});reel.appendChild(col)});
     function halt(){c.classList.toggle('halt',user||off||hold)}
+    // Эмблема: браузер играет файл один раз и не умеет ставить его на паузу.
+    // Поэтому кадры того же файла рисуются на холсте: заново на каждом круге и с остановкой по кнопке
+    var again=function(){};
+    if(!calm&&window.fetch)(function(){
+      var img=c.querySelector('.sc0 img'),born=performance.now();
+      function u32(n){return [n&255,n>>8&255,n>>16&255,n>>>24]}
+      fetch(img.src).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(buf){
+        var b=new Uint8Array(buf),v=new DataView(buf),fr=[],at=0,i=12;
+        function u24(o){return b[o]|b[o+1]<<8|b[o+2]<<16}
+        while(i+8<=b.length){
+          var len=v.getUint32(i+4,true),o=i+8;
+          if(b[i]===65&&b[i+1]===78&&b[i+2]===77&&b[i+3]===70){ // ANMF: один кадр
+            var w=u24(o+6),h=u24(o+9),data=b.subarray(o+16,o+len),alpha=data[0]===65;
+            var hd=alpha?[86,80,56,88,10,0,0,0,16,0,0,0,w&255,w>>8,0,h&255,h>>8,0]:[];
+            var pic=new Image();
+            pic.src=URL.createObjectURL(new Blob([new Uint8Array([82,73,70,70].concat(u32(4+hd.length+data.length),[87,69,66,80],hd)),data],{type:'image/webp'}));
+            fr.push({p:pic,x:u24(o)*2,y:u24(o+3)*2,w:w+1,h:h+1,t:at,clr:b[o+15]&2});at+=u24(o+12);
+          }
+          i+=8+len+(len&1);
+        }
+        return Promise.all(fr.map(function(f){return f.p.decode()})).then(function(){return fr});
+      }).then(function(fr){
+        if(!fr.length)return;
+        var cv=d.createElement('canvas'),g=cv.getContext('2d'),n=-1,time=performance.now()-born,last=0;
+        cv.width=+img.getAttribute('width');cv.height=+img.getAttribute('height');cv.setAttribute('role','img');cv.setAttribute('aria-label',img.alt);
+        function draw(){while(n+1<fr.length&&fr[n+1].t<=time){var f=fr[++n];if(f.clr)g.clearRect(f.x,f.y,f.w,f.h);g.drawImage(f.p,f.x,f.y)}}
+        function tick(now){
+          if(cur===0&&!c.classList.contains('halt'))time+=Math.min(now-last,100);
+          last=now;
+          if(cur===0&&n<fr.length-1){draw();requestAnimationFrame(tick)}else last=0;
+        }
+        again=function(){time=0;n=-1;draw();if(!last){last=performance.now();requestAnimationFrame(tick)}};
+        draw();img.parentNode.replaceWith(cv);last=performance.now();requestAnimationFrame(tick);
+      }).catch(function(){});
+    })();
     function show(i){
       cur=(i+n)%n;
+      if(cur===0)again();
       for(var k=0;k<n;k++){sc[k].classList.toggle('on',k===cur);sg[k].className=k<cur?'done':'';}
       void c.offsetWidth;
       sg[cur].className=calm?'done':'now';
