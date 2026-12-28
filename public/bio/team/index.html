@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Учу команды работать с ИИ. Ильяс Азелханов</title>
+<meta name="description" content="6 часов практики на задачах вашего отдела, группа 8–15 человек. У каждого остаются свой сценарий и памятка по данным.">
+<link rel="canonical" href="https://elazazel.github.io/ilyas-azelkhanov-portfolio/bio/team/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="@elazart">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://elazazel.github.io/ilyas-azelkhanov-portfolio/bio/team/">
+<meta property="og:title" content="Учу команды работать с ИИ">
+<meta property="og:description" content="6 часов практики на задачах вашего отдела, группа 8–15 человек. У каждого остаются свой сценарий и памятка по данным.">
+<meta property="og:image" content="https://elazazel.github.io/ilyas-azelkhanov-portfolio/bio/team/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Учу команды работать с ИИ. Ильяс Азелханов">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0C1020">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="preload" as="font" type="font/woff2" href="../a/geologica.f609f7a3.woff2" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<style>
+/* Основа та же, что у /bio/: шрифт, цвета, баннер, плитки, лист, плавающая кнопка */
+@font-face{font-family:Geologica;src:url(../a/geologica.f609f7a3.woff2) format("woff2");font-weight:300 800;font-display:swap}
+:root{
+  color-scheme:light;
+  --ink:#0B1020;--night:#0C1020;--slate:#4A5168;--line:#D7DCE6;--mist:#EEF1F7;--paper:#fff;
+  --blue:#2464FB;--sky:#7A9DFF;
+  --gap:12px;--side:14px;
+  --spring:cubic-bezier(.3,1.3,.5,1);--soft:cubic-bezier(.5,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--mist);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--mist);color:var(--ink);font:400 16px/1.45 Geologica,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+img,svg{display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;text-align:left;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.page{width:100%;max-width:440px;margin:0 auto;padding-bottom:calc(36px + env(safe-area-inset-bottom,0px));overflow:hidden}
+
+/* Баннер: одна задача проходит четыре экрана */
+.cover{position:relative;height:calc(312px + env(safe-area-inset-top,0px));background:var(--night);overflow:hidden;color:#fff;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;isolation:isolate}
+.amb{position:absolute;inset:0;z-index:-1}
+.amb i{position:absolute;display:block}
+.amb .g1{width:520px;height:520px;left:-90px;top:-220px;background:radial-gradient(closest-side,rgba(36,100,251,.62),rgba(36,100,251,0));animation:drift 13s ease-in-out infinite alternate}
+.amb .g2{width:420px;height:420px;right:-190px;top:60px;background:radial-gradient(closest-side,rgba(122,157,255,.34),rgba(122,157,255,0));animation:drift 17s ease-in-out infinite alternate-reverse}
+.amb .z{width:120px;height:760px;left:0;top:-220px;background:linear-gradient(to right,transparent,rgba(160,185,255,.13) 45%,rgba(160,185,255,.13) 55%,transparent);animation:beam 9s linear infinite}
+@keyframes drift{from{transform:translate(-40px,0) scale(1)}to{transform:translate(150px,90px) scale(1.18)}}
+@keyframes beam{from{transform:translateX(-420px) rotate(52deg)}to{transform:translateX(720px) rotate(52deg)}}
+.top{position:absolute;z-index:3;left:0;right:0;top:env(safe-area-inset-top,0px);padding:10px calc(var(--side) + 12px) 0}
+.segs{display:flex;gap:4px}
+.segs i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.26);overflow:hidden}
+.segs i::after{content:"";display:block;height:100%;border-radius:2px;background:#fff;transform:scaleX(0);transform-origin:0 50%}
+.segs .done::after{transform:none}
+.segs .now::after{animation:seg 4.8s linear both}
+@keyframes seg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.bar{display:flex;align-items:center;margin-top:3px}
+.back{display:flex;align-items:center;gap:8px;min-height:44px;margin-right:auto;font-weight:600;font-size:16px;letter-spacing:-.01em}
+.back svg{width:14px;height:14px}
+.pz{width:44px;height:44px;display:grid;place-items:center;color:rgba(255,255,255,.82)}
+.pz svg{width:16px;height:16px}.pz .pl{display:none}
+.cover.halt .pz .pl{display:block}.cover.halt .pz .pa{display:none}
+.em{width:46px;margin-left:4px}
+.cover.halt *,.cover.halt *::after{animation-play-state:paused!important}
+.nav{position:absolute;z-index:2;top:0;bottom:0;width:64%;right:0}.nav.prev{left:0;width:36%}
+.nav:focus-visible{outline-offset:-6px;outline-color:#fff}
+.tx{position:absolute;left:calc(var(--side) + 12px);top:calc(74px + env(safe-area-inset-top,0px));width:43%;visibility:hidden;opacity:0;transition:opacity .2s,visibility 0s .2s}
+.tx.on{visibility:visible;opacity:1;transition:opacity .25s .1s}
+.tx b{display:block;font-size:clamp(22px,6.3vw,27px);line-height:1.04;font-weight:740;letter-spacing:-.04em;text-wrap:balance}
+.tx span{display:block;margin-top:9px;font-size:14px;line-height:1.32;color:#D5DEF7}
+.live .tx.on{animation:in .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes in{from{transform:translateX(18px)}}
+.job{position:absolute;right:var(--side);top:calc(72px + env(safe-area-inset-top,0px));width:42.5%;max-width:182px;height:206px;overflow:visible}
+.job text,.art text{font-family:Geologica,sans-serif}
+.job g{transform-box:view-box}
+/* Предметы не меняются от экрана к экрану: три файла складываются в отчёт, проходят проверку и расходятся по людям, а потом снова становятся файлами */
+.file{transition:transform .75s var(--spring),opacity .2s}
+.f1{transform:translate(40px,44px) rotate(-9deg)}
+.f2{transform:translate(126px,64px) rotate(7deg);transition-delay:.06s}
+.f3{transform:translate(76px,143px) rotate(-3deg);transition-delay:.12s}
+[data-s="1"] .file,[data-s="2"] .file{transform:translate(85px,92px) scale(.5);transition:transform .6s cubic-bezier(.6,-.2,.7,1),opacity .15s .5s;opacity:0}
+[data-s="1"] .f2{transition-delay:.12s,.62s}[data-s="1"] .f3{transition-delay:.24s,.74s}
+[data-s="3"] .f1{transform:translate(27px,52px) scale(.74)}
+[data-s="3"] .f2{transform:translate(85px,38px) scale(.74)}
+[data-s="3"] .f3{transform:translate(143px,52px) scale(.74)}
+.sheet{transform:translate(85px,98px) scale(0);transition:transform .45s cubic-bezier(.6,-.3,.7,.4)}
+[data-s="1"] .sheet,[data-s="2"] .sheet{transform:translate(85px,98px) scale(1);transition:transform .6s .45s var(--spring)}
+.fill{transform:scaleX(0);transition:transform 0s .45s}
+[data-s="1"] .fill,[data-s="2"] .fill{transform:none;transition:transform .55s calc(1.1s + var(--n)*.45s) var(--soft)}
+[data-s="2"] .fill{transition:none}
+.who{transform:scale(0)}
+.who-ai,.who-you{transform-box:fill-box!important;transform-origin:center;transform:scale(0);transition:transform .25s}
+[data-s="1"] .who-ai{transform:none;transition:transform .35s 1s var(--spring)}
+[data-s="2"] .who-you{transform:none;transition:transform .35s .2s var(--spring)}
+.ok{transform-box:fill-box!important;transform-origin:center;transform:scale(0);transition:transform 0s .45s}
+[data-s="2"] .ok{transform:none;transition:transform .35s calc(.7s + var(--n)*.8s) var(--spring)}
+.ask{transform-box:fill-box!important;transform-origin:center;transform:scale(0)}
+.live [data-s="2"] .ask{animation:ask 1.75s .45s both}
+@keyframes ask{0%{transform:scale(0)}15%,80%{transform:none}100%{transform:scale(0)}}
+.man{transform:translateY(130px);transition:transform .5s cubic-bezier(.6,-.2,.7,.4)}
+[data-s="3"] .man{transform:none;transition:transform .55s calc(.25s + var(--n)*.12s) var(--spring)}
+.mine{transform-box:fill-box!important;transform-origin:center;transform:scale(0);transition:transform .2s}
+[data-s="3"] .mine{transform:none;transition:transform .35s calc(1.1s + var(--n)*.3s) var(--spring)}
+
+.me{position:relative;z-index:3;margin:-32px var(--side) 0;background:var(--paper);border-radius:28px;padding:18px}
+.me-top{display:flex;align-items:flex-end;gap:14px;margin-top:-62px}
+.ava{flex:none;width:108px;height:108px;border-radius:50%;border:6px solid var(--paper);object-fit:cover;background:var(--night)}
+h1{font-size:23px;line-height:1.08;font-weight:720;letter-spacing:-.03em;padding-top:58px}
+.role{text-wrap:balance;margin-top:14px;font-weight:600;font-size:16px}
+.about{margin-top:4px;color:var(--slate);font-size:15.5px}
+.btns{display:grid;gap:8px;margin-top:16px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:8px 14px;border-radius:999px;font-weight:600;font-size:15px;letter-spacing:-.01em;white-space:nowrap;transition:transform .15s}
+.btn:active,button.tile:active,a.tile:active{transform:scale(.985)}
+.btn svg{width:19px;height:19px;flex:none}
+.btn-ink{background:var(--ink);color:#fff}.btn-soft{background:var(--mist)}
+.note{text-wrap:balance;margin-top:12px;font-size:13.5px;line-height:1.35;color:var(--slate);text-align:center}
+
+/* Плитки */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin:var(--gap) var(--side) 0}
+.wide{grid-column:1/-1}.tall{grid-row:span 2}
+.tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;width:100%;min-height:166px;padding:16px;border-radius:26px;overflow:hidden;isolation:isolate;background:var(--paper);transition:transform .15s}
+.tile b{display:block;font-weight:720;font-size:20px;line-height:1.04;letter-spacing:-.035em;text-wrap:balance}
+.tile span.s{display:block;margin-top:6px;font-size:13.5px;line-height:1.28;color:var(--slate)}
+.on-dark{color:#fff}.tile.on-dark span.s{color:#fff;opacity:.88}
+.tile .art{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+.tile .ph{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.go{position:absolute;right:12px;top:12px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.94);color:var(--ink)}
+.go svg{width:14px;height:14px}
+.paper .go{background:var(--mist)}
+h2{display:flex;align-items:flex-end;justify-content:space-between;margin:44px calc(var(--side) + 6px) 16px;font-size:37px;line-height:.98;font-weight:760;letter-spacing:-.045em}
+h2 svg{width:30px;height:30px;color:var(--blue);flex:none}
+.sub{margin:-6px calc(var(--side) + 6px) 16px;color:var(--slate);font-size:15.5px;line-height:1.4}
+.card{margin:var(--gap) var(--side) 0;background:var(--paper);border-radius:26px;padding:6px 18px}
+
+/* Рисунки. Без .on виден первый кадр, с .on готовый; .re возвращает к первому своим движением */
+.art g,.art rect,.art path,.art circle{transform-box:fill-box;transform-origin:center}
+
+/* Письма: черновик печатается, потом курсор стирает его с конца */
+.mail{background:var(--sky)}.mail .s{color:var(--ink)!important}
+.mail .ln{transform-origin:0 50%;transform:none}
+.js .mail:not(.on) .ln{transform:scaleX(0)}
+.js .mail .ln{transition:transform .28s calc((2 - var(--n))*.28s) linear}
+.js .mail.on .ln{transition:transform .5s calc(.3s + var(--n)*.5s) linear}
+.mail .car{transform:translate(52px,38px)}
+.js .mail .car{transform:none}
+.js .mail.on .car{animation:car 1.5s .3s linear both}
+.js .mail.re .car{animation:rac .84s linear both}
+@keyframes car{0%{transform:none}33.2%{transform:translate(108px,0)}33.4%{transform:translate(0,19px)}66.5%{transform:translate(92px,19px)}66.7%{transform:translate(0,38px)}100%{transform:translate(52px,38px)}}
+@keyframes rac{0%{transform:translate(52px,38px)}33.2%{transform:translate(0,38px)}33.4%{transform:translate(92px,19px)}66.5%{transform:translate(0,19px)}66.7%{transform:translate(108px,0)}100%{transform:none}}
+
+/* Данные: полосы закрывают имя и счёт, потом уезжают дальше вправо */
+.data .hide{transform:none}
+.js .data:not(.on) .hide{transform:translateX(-150px)}
+.js .data.on .hide{transition:transform .5s calc(.35s + var(--n)*.35s) var(--soft)}
+.js .data.re .hide{animation:off .55s calc(var(--n)*.2s) var(--soft) both}
+@keyframes off{from{transform:none}to{transform:translateX(150px)}}
+
+/* Предложения: разбросанные листы встают в ряд, строка с расхождением загорается; потом листы тасуются обратно */
+.offer{background:var(--blue)}
+.offer .c{transition:transform .6s calc(var(--n)*.08s) var(--spring)}
+.js .offer:not(.on) .c0{transform:translate(14px,20px) rotate(-13deg)}
+.js .offer:not(.on) .c1{transform:translate(4px,-10px) rotate(6deg)}
+.js .offer:not(.on) .c2{transform:translate(-18px,14px) rotate(15deg)}
+.js .offer.on .c{transition-delay:calc(.3s + var(--n)*.12s)}
+.offer .odd{transition:fill .25s}
+.js .offer:not(.on) .odd{fill:#C9D3E6}
+.js .offer.on .odd{transition:fill .3s 1.35s}
+.offer .mk{transition:transform .2s}
+.js .offer:not(.on) .mk{transform:scale(0)}
+.js .offer.on .mk{transition:transform .35s 1.5s var(--spring)}
+
+/* Заявка: маркер находит суть, недостающее превращается в вопрос и улетает ответом */
+.req{min-height:236px;background:var(--night)}
+.req b{font-size:26px}.req b,.req .s{max-width:calc(100% - 182px)}
+.req .mark{transform-origin:0 50%;transform:none}
+.js .req:not(.on) .mark{transform:scaleX(0)}
+.js .req.on .mark{transition:transform .35s calc(.35s + var(--n)*.45s) var(--soft)}
+.js .req.re .mark{transform-origin:100% 50%;animation:wipe .35s calc(.45s + var(--n)*.12s) var(--soft) both}
+@keyframes wipe{from{transform:none}to{transform:scaleX(0)}}
+.js .req:not(.on) .tag{transform:translateY(-34px) scale(0)}
+.js .req .tag{transition:transform .35s calc((1 - var(--n))*.12s) cubic-bezier(.6,-.3,.7,.4)}
+.js .req.on .tag{transition:transform .45s calc(.6s + var(--n)*.45s) var(--spring)}
+.js .req:not(.on) .miss{transform:translateY(-34px) scale(0)}
+.js .req.on .miss{transition:transform .45s 1.6s var(--spring)}
+.js .req.re .miss{animation:send .75s cubic-bezier(.5,-.25,.8,.5) both}
+@keyframes send{0%{transform:none}99.9%{transform:translate(190px,-60px) rotate(8deg)}100%{transform:translateY(-34px) scale(0)}}
+
+/* Стол: экраны загораются по кругу и так же по кругу гаснут */
+.main{min-height:0;padding:0 18px 20px;justify-content:flex-start}
+.main .art{position:static;height:auto;margin:14px 0 4px}
+.main .h6{font-size:58px;letter-spacing:-.06em;line-height:.9;color:var(--blue)}
+.main .nm{font-size:21px;margin-top:10px}
+.main .sm{margin-top:6px;font-size:15px;line-height:1.38;color:var(--slate)}
+.got{margin-top:16px;border-top:1px solid var(--line)}
+.got li{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.35}
+.got svg{width:20px;height:20px;margin-top:1px;color:var(--blue)}
+.seat .scr{fill:var(--blue);transition:fill .3s calc(var(--n)*70ms)}
+.js .main:not(.on) .scr{fill:#C9D3E6}
+.js .main.on .scr{transition-delay:calc(.3s + var(--n)*90ms)}
+.js .main.on .hd{animation:nod .4s calc(.3s + var(--n)*90ms) ease-out}
+.js .main.re .hd{animation:nod2 .4s calc(var(--n)*70ms) ease-out}
+@keyframes nod{45%{transform:scale(1.28)}}
+@keyframes nod2{45%{transform:scale(.78)}}
+
+/* Разбор: лупа проходит по шагам процесса и находит, с какого начать */
+.plan{background:#123CB0}
+.plan .lens{transform:translate(52px,24px)}
+.js .plan .lens{transform:none}
+.js .plan.on .lens{animation:seek 1.7s .2s ease-in-out both}
+.js .plan.re .lens{animation:home 1s ease-in-out both}
+@keyframes seek{0%{transform:none}28%{transform:translate(52px,0)}48%{transform:translate(104px,0)}72%{transform:translate(104px,38px)}100%{transform:translate(52px,38px)}}
+@keyframes home{0%{transform:translate(52px,38px)}50%{transform:translate(0,38px)}100%{transform:none}}
+.plan .hit{fill:#fff;transition:fill .25s}
+.js .plan:not(.on) .hit{fill:rgba(255,255,255,.3)}
+.js .plan.on .hit{transition:fill .3s 1.7s}
+
+/* Пилот: кнопка нажата, приложение выезжает снизу; потом его смахивают вниз */
+.plan,.pilot{min-height:204px}
+.pilot{background:var(--paper)}
+.pilot .app{transition:transform .5s cubic-bezier(.6,-.1,.7,.6)}
+.js .pilot:not(.on) .app{transform:translateY(96px)}
+.js .pilot.on .app{transition:transform .6s .75s var(--spring)}
+.js .pilot.on .tap{animation:tap .45s .35s ease-out}
+@keyframes tap{45%{transform:scale(.84)}}
+.pilot .fin{transition:transform .2s}
+.js .pilot:not(.on) .fin{transform:scale(0)}
+.js .pilot.on .fin{transition:transform .35s 1.45s var(--spring)}
+
+/* Порядок работы: линия доходит до пятого шага и сматывается вслед за собой вниз */
+.steps{position:relative;padding:8px 18px}
+.steps li{position:relative;display:grid;grid-template-columns:34px 1fr auto;column-gap:12px;padding:14px 0}
+.steps .n{position:relative;z-index:1;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;font-weight:700;font-size:15px;transition:background .3s,color .3s}
+.steps strong{align-self:center;font-weight:680;font-size:18px;line-height:1.2;letter-spacing:-.025em}
+.steps .t{align-self:center;padding:4px 10px;border-radius:99px;background:var(--mist);font-size:13px;font-weight:600;white-space:nowrap}
+.steps p{grid-column:2/-1;color:var(--slate);font-size:14.5px;line-height:1.38}
+.rail{position:absolute;left:33.5px;width:3px;border-radius:2px;background:var(--line);overflow:hidden}
+.rail i{display:block;height:100%;background:var(--blue);border-radius:2px;transform-origin:50% 0}
+.js .steps:not(.on) .rail i{transform:scaleY(0)}
+.js .steps.on .rail i{transition:transform 2.6s .2s linear}
+.js .steps.re .rail i{transform-origin:50% 100%;animation:drain 1.3s linear both}
+@keyframes drain{from{transform:none}to{transform:scaleY(0)}}
+.js .steps:not(.on) .n{background:var(--line);color:var(--slate)}
+.js .steps.on .n{transition-delay:calc(.2s + var(--n)*.65s)}
+.js .steps.re .n{transition-delay:calc(var(--n)*.32s)}
+
+/* Замер: полоса времени сжимается до цели и снова растягивается к следующей неделе */
+.time{min-height:0;padding-top:18px}
+.time .bars{display:grid;gap:8px;margin-bottom:18px}
+.time .r{position:relative;height:46px;border-radius:14px;background:var(--mist);overflow:hidden}
+.time .r i{position:absolute;inset:0;border-radius:14px;background:var(--ink);transform-origin:0 50%}
+.time .r em{position:absolute;left:14px;top:0;line-height:46px;font-style:normal;font-weight:680;font-size:16px;letter-spacing:-.02em;color:#fff;white-space:nowrap}
+.time .r.aim i{background:var(--blue);width:22.2%}
+.time .r.aim em{left:calc(22.2% + 12px);color:var(--ink)}
+.js .time .r.aim i{width:100%;clip-path:inset(0 77.8% 0 0 round 14px);transition:clip-path .8s var(--soft)}
+.js .time:not(.on) .r.aim i{clip-path:inset(0 0 0 0 round 14px)}
+.js .time.on .r.aim i{transition:clip-path 1.5s .4s var(--soft)}
+.js .time .r.aim em{transition:transform .4s,opacity .2s}
+.js .time:not(.on) .r.aim em{opacity:0;transform:translateX(24px)}
+.js .time.on .r.aim em{transition:transform .5s 1.7s var(--spring),opacity .2s 1.7s}
+
+/* Кто ведёт */
+.host{min-height:0;aspect-ratio:1.19}
+.host .ph{object-position:50% 0}
+.host::after,.live-ph::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(10,13,22,.92),rgba(10,13,22,.62) 30%,transparent 62%)}
+.host b{font-size:31px}
+.live-ph{min-height:0;aspect-ratio:.76;background:#0A0D16}
+.live-ph b{font-size:19px}
+.live-ph::after{background:linear-gradient(to top,rgba(10,13,22,.95),rgba(10,13,22,.82) 38%,rgba(10,13,22,.4) 56%,transparent 72%)}
+.row{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:15px 0;align-items:baseline}
+.row+.row{border-top:1px solid var(--line)}
+.row .y{font-weight:720;font-size:18px;letter-spacing:-.03em;color:var(--blue)}
+.row strong{display:block;font-weight:640;font-size:16.5px;line-height:1.22;letter-spacing:-.02em}
+.row em{display:block;font-style:normal;color:var(--slate);font-size:14px;line-height:1.35;margin-top:3px}
+a.row{grid-template-columns:62px 1fr auto}
+a.row .o{width:14px;height:14px;color:var(--slate);align-self:center}
+.cap{margin:22px calc(var(--side) + 6px) 12px;color:var(--slate);font-size:14.5px;line-height:1.38}
+.belt{display:grid;gap:8px;overflow:hidden}
+.belt div{display:flex;width:max-content;animation:belt 36s linear infinite}
+.belt div:nth-child(2){animation-direction:reverse;animation-duration:42s}
+.belt span{flex:none;width:118px;height:78px;margin-right:8px;border-radius:18px;background:#fff;display:grid;place-items:center;padding:10px}
+.belt img{max-width:100%;max-height:44px;width:auto;height:auto;object-fit:contain}
+.belt.off div{animation-play-state:paused}
+@keyframes belt{to{transform:translateX(-50%)}}
+
+/* Вопросы */
+.faq details+details{border-top:1px solid var(--line)}
+.faq summary{display:grid;grid-template-columns:1fr 28px;gap:12px;align-items:center;min-height:58px;padding:12px 0;font-weight:640;font-size:16.5px;line-height:1.22;letter-spacing:-.02em;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{width:28px;height:28px;border-radius:50%;background:var(--mist);display:grid;place-items:center;transition:transform .25s var(--spring),background .2s,color .2s}
+.faq summary svg{width:12px;height:12px}
+.faq details[open] summary i{transform:rotate(45deg);background:var(--ink);color:#fff}
+.faq p{padding:0 32px 18px 0;color:var(--slate);font-size:15.5px;line-height:1.45}
+
+.cta{margin:44px var(--side) 0;padding:26px 20px 20px;border-radius:30px;background:var(--blue);color:#fff}
+.cta b.h{display:block;font-size:35px;line-height:.98;font-weight:760;letter-spacing:-.045em;text-wrap:balance}
+.cta p{margin-top:14px;font-size:16px;line-height:1.42}
+.cta .btn-w{background:#fff;color:var(--ink)}.cta .btn-soft{background:rgba(255,255,255,.18)}
+.cta .btns{margin-top:18px}
+.cta .note{color:#fff;opacity:.88}
+.msg{position:relative;margin-top:20px;padding:14px 16px 13px;border-radius:20px 20px 6px 20px;background:#fff;color:var(--ink);font-size:15px;line-height:1.5}
+.msg small{display:block;margin-bottom:4px;font-size:12.5px;color:var(--slate)}
+.msg div{display:flex;gap:6px;white-space:nowrap}.msg div span{color:var(--slate)}
+.msg div em{font-style:normal;font-weight:600;clip-path:inset(0 0 0 0)}
+.js .msg div em{transition:clip-path .35s calc((2 - var(--n))*.35s) steps(10)}
+.js .msg:not(.on) div em{clip-path:inset(0 100% 0 0)}
+.js .msg.on div em{transition:clip-path .7s calc(.3s + var(--n)*.8s) steps(14)}
+footer{display:flex;align-items:center;gap:12px;margin:26px calc(var(--side) + 6px) 0;color:var(--slate);font-size:14px}
+footer svg{width:46px;height:auto;color:var(--ink);flex:none}
+footer a{display:inline-block;padding:10px 0;text-decoration:underline;text-underline-offset:.22em;color:var(--ink)}
+
+.dock{position:fixed;z-index:5;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translate(-50%,140%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s;display:flex;align-items:center;gap:10px;min-height:54px;padding:5px 22px 5px 6px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:15.5px;white-space:nowrap;box-shadow:0 10px 30px rgba(11,16,32,.32)}
+.dock img{width:44px;height:44px;border-radius:50%}
+.dock.show{transform:translate(-50%,0);visibility:visible;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:440px;max-height:88vh;max-height:88dvh;overflow:auto;border-radius:28px 28px 0 0;background:#fff;color:var(--ink)}
+dialog::backdrop{background:rgba(11,16,32,.55)}
+dialog[open]{animation:up .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40%)}}
+.sh{padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px))}
+.sh h3{font-size:27px;line-height:1.04;font-weight:740;letter-spacing:-.035em;padding-right:52px;text-wrap:balance}
+.sh p{margin-top:14px;font-size:16.5px;line-height:1.48}
+.sh dl{margin-top:18px;border-top:1px solid var(--line)}
+.sh dl div{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.38}
+.sh dt{color:var(--slate)}
+.sh .ln{display:grid;gap:8px;margin-top:20px}
+.x-btn{position:absolute;right:14px;top:16px;width:44px;height:44px;border-radius:50%;background:var(--mist);display:grid;place-items:center}
+.x-btn svg{width:16px;height:16px}
+
+/* Стекло: liquid-glass рисует холст первым ребёнком; без него кнопки остаются обычными */
+[data-glass-host]{isolation:isolate}
+.btn[data-glass-host]{position:relative}
+.glass .dock{background:#F7F9FD;color:var(--ink)}
+.glass .dock[data-glass-tone=dark]{color:#fff}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .ask{display:none}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .belt{overflow-x:auto}.belt div{animation:none}
+}
+@media (max-width:350px){.tile b{font-size:17px}.req b{font-size:22px}.msg div{white-space:normal}}
+@media (min-width:600px){body{padding:28px 0}.page{border-radius:36px;background:var(--mist)}html,body{background:#DFE4EE}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-out" viewBox="0 0 14 14"><path d="M3 11 11 3M4.5 3H11v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 14 14"><path d="M7 2v10M2 7h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 30 30"><path d="M6 6 24 24M24 9v15H9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-telegram" viewBox="0 0 24 24"><path fill="currentColor" d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 14 14"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M5.800 10.300l2.900 2.900 5.500-6" fill="none" stroke="#fff" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="page">
+  <header>
+    <div class="cover" id="cover" role="group" aria-label="Коротко: что происходит с задачей на обучении">
+      <div class="amb" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="z"></i></div>
+      <div class="top">
+        <div class="segs" id="segs" aria-hidden="true"><i class="now"></i><i></i><i></i><i></i></div>
+        <div class="bar">
+          <a class="back" href="../"><svg aria-hidden="true"><use href="#i-back"/></svg>Ильяс Азелханов</a>
+          <button class="pz" id="pz" aria-label="Остановить показ" hidden><svg class="pa" viewBox="0 0 16 16"><path d="M5 2.500v11M11 2.500v11" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><svg class="pl" viewBox="0 0 16 16"><path d="M4 2.200v11.600L13.500 8z" fill="currentColor" stroke="currentColor" stroke-width="1.500" stroke-linejoin="round"/></svg></button>
+          <span class="em" aria-hidden="true"><svg viewBox="90 0 762 446"><path fill="#fff" d="M342.43,192.6l-30.94,57.57-34.1,62.91-69.53,124.13c-3.45,6.16-9.51,8.15-16.24,8.13l-77.74-.25c-1.77,0-3.35-.87-4.11-1.55-.91-.81-2.04-3.76-1.12-5.45l44.9-82.23,80.16-146.66L344.55.07l68.69-.05,37.54,60.86,77.69,127.46-51.86,39.98-20.1,15.04-58.72-100.39-15.44-26.28-39.92,75.91Z"/><path fill="#7A9DFF" d="M257.6,445.22c-8.39-.02-14.83-5.26-17.55-12.16-3.1-7.87-.98-16.31,5.81-21.67l9.46-7.46,29.07-20.08,119.38-85.13,29.53-21.88c68.39-50.66,135.14-102.42,200.49-156.91l37.5-32.6-179.84-.2L437.66.05l359.21-.05c13.35,1.66,24.81,8.63,31.73,19.31,13.02,20.09,6.57,43.02-11.59,56.96l-35.89,29.98-29.85,24.29-89.59,71.25-134.53,104.28c-59.91,46.44-121.53,89.75-185.42,130.11-10.17,6.43-20.24,9.17-32.27,9.15l-51.87-.1Z"/><polygon fill="#fff" points="850.28 445.12 572.57 445.13 507.33 336.36 561.63 295.62 583.57 278.79 643.08 377.2 810.38 377.09 836.85 421.25 850.28 445.12"/></svg></span>
+        </div>
+      </div>
+      <button class="nav prev" id="prev" aria-label="Предыдущий экран" hidden></button>
+      <button class="nav" id="next" aria-label="Следующий экран" hidden></button>
+      <div class="tx on"><b>Берём то, что вы делаете руками</b><span>Например, отчёт из трёх файлов</span></div>
+      <div class="tx"><b>ИИ собирает черновик</b><span>По сценарию, который готовим под ваш отдел</span></div>
+      <div class="tx"><b>Человек сверяет цифры</b><span>Итог и решение остаются за ним</span></div>
+      <div class="tx"><b>У каждого свой сценарий</b><span>И памятка, какие данные нельзя отдавать ИИ</span></div>
+      <div id="job" data-s="0">
+      <svg class="job" viewBox="0 0 170 206" aria-hidden="true">
+        <g class="man" style="--n:0"><circle cx="27" cy="130" r="15" fill="#7A9DFF"/><path d="M0 184c0-20 10-32 27-32s27 12 27 32z" fill="#7A9DFF"/></g>
+        <g class="man" style="--n:1"><circle cx="85" cy="118" r="15" fill="#fff"/><path d="M58 184c0-26 10-44 27-44s27 18 27 44z" fill="#fff"/></g>
+        <g class="man" style="--n:2"><circle cx="143" cy="130" r="15" fill="#7A9DFF"/><path d="M116 184c0-20 10-32 27-32s27 12 27 32z" fill="#7A9DFF"/></g>
+        <g class="file f3"><rect x="-36" y="-41" width="72" height="82" rx="11" fill="#fff"/><text x="-26" y="-22" font-size="12" font-weight="680" fill="#0B1020">Заметки</text><g fill="#D7DCE6"><rect x="-26" y="-11" width="50" height="6" rx="3"/><rect x="-26" y="1" width="38" height="6" rx="3"/><rect x="-26" y="13" width="46" height="6" rx="3"/><rect x="-26" y="25" width="24" height="6" rx="3"/></g><g class="mine" style="--n:2"><circle cx="30" cy="34" r="13" fill="#2464FB"/><path d="M24.500 34.400l3.800 3.800 7-7.600" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+        <g class="file f1"><rect x="-36" y="-41" width="72" height="82" rx="11" fill="#fff"/><text x="-26" y="-22" font-size="12" font-weight="680" fill="#0B1020">Продажи</text><g fill="#7A9DFF"><rect x="-26" y="8" width="9" height="22" rx="3"/><rect x="-13" y="-4" width="9" height="34" rx="3"/><rect x="0" y="2" width="9" height="28" rx="3"/><rect x="13" y="-12" width="9" height="42" rx="3"/></g><g class="mine" style="--n:0"><circle cx="30" cy="34" r="13" fill="#2464FB"/><path d="M24.500 34.400l3.800 3.800 7-7.600" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+        <g class="file f2"><rect x="-36" y="-41" width="72" height="82" rx="11" fill="#fff"/><text x="-26" y="-22" font-size="12" font-weight="680" fill="#0B1020">Остатки</text><g fill="#D7DCE6"><rect x="-26" y="-12" width="24" height="12" rx="3"/><rect x="2" y="-12" width="24" height="12" rx="3"/><rect x="-26" y="4" width="24" height="12" rx="3"/><rect x="2" y="4" width="24" height="12" rx="3" fill="#7A9DFF"/><rect x="-26" y="20" width="24" height="12" rx="3"/><rect x="2" y="20" width="24" height="12" rx="3"/></g><g class="mine" style="--n:1"><circle cx="30" cy="34" r="13" fill="#2464FB"/><path d="M24.500 34.400l3.800 3.800 7-7.600" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+        <g class="sheet"><g transform="translate(-85 -98)">
+          <rect width="170" height="196" rx="20" fill="#fff"/><text x="14" y="32" font-size="15.500" font-weight="720" letter-spacing="-.4" fill="#0B1020">Отчёт</text>
+          <g class="who-ai"><rect x="116" y="15" width="40" height="24" rx="12" fill="#2464FB"/><text x="136" y="31.500" font-size="12" font-weight="660" text-anchor="middle" fill="#fff">ИИ</text></g>
+          <g class="who-you"><rect x="94" y="15" width="62" height="24" rx="12" fill="#0B1020"/><text x="125" y="31.500" font-size="12" font-weight="660" text-anchor="middle" fill="#fff">Человек</text></g>
+          <rect x="10" y="54" width="150" height="40" rx="11" fill="#EEF1F7"/><text x="20" y="71" font-size="12.500" font-weight="600" fill="#0B1020">Продажи</text><rect x="20" y="79" width="100" height="6" rx="3" fill="#D7DCE6"/><g class="fill" style="--n:0;transform-box:fill-box;transform-origin:0 50%"><rect x="20" y="79" width="96" height="6" rx="3" fill="#2464FB"/></g><g class="ok" style="--n:0"><circle cx="141" cy="74" r="12" fill="#0B1020"/><path d="M135.800 74.4l3.600 3.600 6.600-7.200" fill="none" stroke="#fff" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="10" y="100" width="150" height="40" rx="11" fill="#EEF1F7"/><text x="20" y="117" font-size="12.500" font-weight="600" fill="#0B1020">Остатки</text><rect x="20" y="125" width="100" height="6" rx="3" fill="#D7DCE6"/><g class="fill" style="--n:1;transform-box:fill-box;transform-origin:0 50%"><rect x="20" y="125" width="62" height="6" rx="3" fill="#2464FB"/></g><g class="ask"><circle cx="141" cy="120" r="12" fill="#7A9DFF"/><text x="141" y="125" font-size="15" font-weight="720" text-anchor="middle" fill="#0B1020">?</text></g><g class="ok" style="--n:1.95"><circle cx="141" cy="120" r="12" fill="#0B1020"/><path d="M135.800 120.4l3.600 3.600 6.600-7.200" fill="none" stroke="#fff" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="10" y="146" width="150" height="40" rx="11" fill="#EEF1F7"/><text x="20" y="163" font-size="12.500" font-weight="600" fill="#0B1020">Заметки</text><rect x="20" y="171" width="100" height="6" rx="3" fill="#D7DCE6"/><g class="fill" style="--n:2;transform-box:fill-box;transform-origin:0 50%"><rect x="20" y="171" width="80" height="6" rx="3" fill="#2464FB"/></g><g class="ok" style="--n:2.6"><circle cx="141" cy="166" r="12" fill="#0B1020"/><path d="M135.800 166.4l3.600 3.600 6.600-7.200" fill="none" stroke="#fff" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></g>
+        </g></g>
+      </svg>
+      </div>
+    </div>
+    <div class="me" id="me">
+      <div class="me-top">
+        <img class="ava" src="a/ava.6358e681.webp" width="108" height="108" alt="Портрет Ильяса Азелханова">
+        <h1>Учу команды работать с&nbsp;ИИ</h1>
+      </div>
+      <p class="role">6 часов практики на задачах вашего отдела</p>
+      <p class="about">Для группы 8–15 человек. Разбираем, что поручить ИИ, а что проверит человек, и каждый сразу делает свою задачу.</p>
+      <div class="btns">
+        <a class="btn btn-ink" data-glass="tinted" href="https://wa.me/77051097664?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%98%D0%BB%D1%8C%D1%8F%D1%81%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D1%8B.%0A%D0%9E%D1%82%D0%B4%D0%B5%D0%BB%3A%20%0A%D0%A1%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D1%87%D0%B5%D0%BB%D0%BE%D0%B2%D0%B5%D0%BA%3A%20%0A%D0%A7%D1%82%D0%BE%20%D1%81%D0%B5%D0%B9%D1%87%D0%B0%D1%81%20%D0%B4%D0%B5%D0%BB%D0%B0%D0%B5%D0%BC%20%D1%80%D1%83%D0%BA%D0%B0%D0%BC%D0%B8%3A%20" target="_blank" rel="noopener"><svg><use href="#i-whatsapp"/></svg>Обсудить обучение</a>
+        <a class="btn btn-soft" href="https://t.me/elazart?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%98%D0%BB%D1%8C%D1%8F%D1%81%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D1%8B.%0A%D0%9E%D1%82%D0%B4%D0%B5%D0%BB%3A%20%0A%D0%A1%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D1%87%D0%B5%D0%BB%D0%BE%D0%B2%D0%B5%D0%BA%3A%20%0A%D0%A7%D1%82%D0%BE%20%D1%81%D0%B5%D0%B9%D1%87%D0%B0%D1%81%20%D0%B4%D0%B5%D0%BB%D0%B0%D0%B5%D0%BC%20%D1%80%D1%83%D0%BA%D0%B0%D0%BC%D0%B8%3A%20" target="_blank" rel="noopener"><svg><use href="#i-telegram"/></svg>Написать в Telegram</a>
+      </div>
+      <p class="note">Стоимость назову в первом разговоре, до начала работы</p>
+    </div>
+  </header>
+
+  <main>
+    <section aria-labelledby="h-tasks">
+      <h2 id="h-tasks">Чему учу <svg aria-hidden="true"><use href="#i-down"/></svg></h2>
+      <p class="sub">Это примеры. На занятии будут задачи вашего отдела.</p>
+      <div class="grid">
+        <button class="tile mail" data-d="mail">
+          <svg class="art" viewBox="0 0 180 166" preserveAspectRatio="xMinYMin meet" aria-hidden="true"><g transform="translate(16 24)"><g fill="#fff"><rect class="ln" style="--n:0" width="104" height="9" rx="4.500"/><rect class="ln" style="--n:1" y="19" width="88" height="9" rx="4.500"/><rect class="ln" style="--n:2" y="38" width="48" height="9" rx="4.500"/></g><rect class="car" x="0" y="-4" width="4" height="17" rx="2" fill="#0B1020"/></g></svg>
+          <i class="go"><svg><use href="#i-plus"/></svg></i>
+          <b>Письма</b><span class="s">Черновик по вашему образцу</span>
+        </button>
+        <button class="tile tall offer on-dark" data-d="offer">
+          <svg class="art" viewBox="0 0 180 210" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
+            <g class="c c0" style="--n:0"><rect x="14" y="58" width="47" height="78" rx="9" fill="#fff"/><text x="23" y="76" font-size="13" font-weight="720" fill="#0B1020">А</text><rect x="23" y="85" width="29" height="8" rx="4" fill="#C9D3E6"/><rect x="23" y="101" width="20" height="8" rx="4" fill="#C9D3E6"/><rect x="23" y="117" width="25" height="8" rx="4" fill="#C9D3E6"/></g><g class="c c1" style="--n:1"><rect x="66" y="58" width="47" height="78" rx="9" fill="#fff"/><text x="75" y="76" font-size="13" font-weight="720" fill="#0B1020">Б</text><rect x="75" y="85" width="24" height="8" rx="4" fill="#C9D3E6"/><rect class="odd" x="75" y="101" width="29" height="8" rx="4" fill="#2464FB"/><rect x="75" y="117" width="25" height="8" rx="4" fill="#C9D3E6"/><g class="mk"><circle cx="110" cy="60" r="11" fill="#0B1020"/><text x="110" y="65" font-size="14" font-weight="720" text-anchor="middle" fill="#fff">!</text></g></g><g class="c c2" style="--n:2"><rect x="118" y="58" width="47" height="78" rx="9" fill="#fff"/><text x="127" y="76" font-size="13" font-weight="720" fill="#0B1020">В</text><rect x="127" y="85" width="29" height="8" rx="4" fill="#C9D3E6"/><rect x="127" y="101" width="20" height="8" rx="4" fill="#C9D3E6"/><rect x="127" y="117" width="22" height="8" rx="4" fill="#C9D3E6"/></g>
+          </svg>
+          <i class="go"><svg><use href="#i-plus"/></svg></i>
+          <b>Три предложения в одной таблице</b><span class="s">ИИ сводит условия, выбираете вы</span>
+        </button>
+        <button class="tile paper data" data-d="data">
+          <svg class="art" viewBox="0 0 180 166" preserveAspectRatio="xMinYMin meet" aria-hidden="true"><defs><clipPath id="c1"><rect x="14" y="21" width="112" height="16" rx="5"/></clipPath><clipPath id="c2"><rect x="14" y="41" width="88" height="16" rx="5"/></clipPath></defs><g font-size="13" font-weight="560" fill="#0B1020"><text x="17" y="33.500" font-size="12">Асель Нурланова</text><text x="17" y="53.500">Счёт KZ00…</text><text x="17" y="74" fill="#2464FB" font-weight="680">Заказ на 40 штук</text></g><g clip-path="url(#c1)"><rect class="hide" style="--n:0" x="14" y="21" width="112" height="16" rx="5" fill="#0B1020"/></g><g clip-path="url(#c2)"><rect class="hide" style="--n:1" x="14" y="41" width="88" height="16" rx="5" fill="#0B1020"/></g></svg>
+          <i class="go"><svg><use href="#i-plus"/></svg></i>
+          <b>Данные</b><span class="s">Что скрыть, прежде чем спросить ИИ</span>
+        </button>
+        <button class="tile wide req on-dark" data-d="req">
+          <svg class="art" viewBox="0 0 400 236" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+            <g transform="translate(206 58)">
+              <g class="tag" style="--n:0"><rect x="0" y="88" width="84" height="28" rx="14" fill="#7A9DFF"/><text x="42" y="106.500" font-size="13" font-weight="660" text-anchor="middle" fill="#0B1020">40 худи</text></g>
+              <g class="tag" style="--n:1"><rect x="90" y="88" width="84" height="28" rx="14" fill="#7A9DFF"/><text x="132" y="106.500" font-size="13" font-weight="660" text-anchor="middle" fill="#0B1020">пятница</text></g>
+              <g class="miss"><path d="M16 124h128a16 16 0 0 1 16 16v4a16 16 0 0 1-3 9l9 9c-8 0-15-1-20-3l-2 1H16a16 16 0 0 1-16-16v-4a16 16 0 0 1 16-16z" fill="#2464FB"/><text x="80" y="147" font-size="13.500" font-weight="660" text-anchor="middle" fill="#fff">Какие размеры?</text></g>
+              <path d="M18 0h140a18 18 0 0 1 18 18v44a18 18 0 0 1-18 18H18l-14 6c3-4 4-8 3-12a18 18 0 0 1-7-14V18A18 18 0 0 1 18 0z" fill="#fff"/>
+              <rect class="mark" style="--n:0" x="64" y="16" width="65" height="20" rx="6" fill="#2464FB" opacity=".26"/>
+              <rect class="mark" style="--n:1" x="12" y="37" width="79" height="20" rx="6" fill="#2464FB" opacity=".26"/>
+              <g font-size="14.500" font-weight="560" fill="#0B1020"><text x="16" y="31">Нужно 40 худи</text><text x="16" y="52">к пятнице, с лого</text></g>
+            </g>
+          </svg>
+          <i class="go"><svg><use href="#i-plus"/></svg></i>
+          <b>Ответ на заявку</b><span class="s">ИИ выписывает суть и срок и видит, чего не хватает</span>
+        </button>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-form">
+      <h2 id="h-form">Форматы <svg aria-hidden="true"><use href="#i-down"/></svg></h2>
+      <div class="grid">
+        <div class="tile wide main">
+          <svg class="art" viewBox="0 0 326 176" aria-hidden="true">
+            <rect x="44" y="48" width="238" height="80" rx="22" fill="#0B1020"/><g class="seat" style="--n:0;transform-box:view-box;transform-origin:0 0" transform="translate(74 28) rotate(0)"><g class="hd" style="--n:0"><circle r="12" fill="#0B1020"/></g><rect class="scr" x="-11" y="25" width="22" height="13" rx="3.500"/></g><g class="seat" style="--n:1;transform-box:view-box;transform-origin:0 0" transform="translate(118.5 28) rotate(0)"><g class="hd" style="--n:1"><circle r="12" fill="#7A9DFF"/></g><rect class="scr" x="-11" y="25" width="22" height="13" rx="3.500"/></g><g class="seat" style="--n:2;transform-box:view-box;transform-origin:0 0" transform="translate(163 28) rotate(0)"><g class="hd" style="--n:2"><circle r="12" fill="#A9B8DC"/></g><rect class="scr" x="-11" y="25" width="22" height="13" rx="3.500"/></g><g class="seat" style="--n:3;transform-box:view-box;transform-origin:0 0" transform="translate(207.5 28) rotate(0)"><g class="hd" style="--n:3"><circle r="12" fill="#0B1020"/></g><rect class="scr" x="-11" y="25" width="22" height="13" rx="3.500"/></g><g class="seat" style="--n:4;transform-box:view-box;transform-origin:0 0" transform="translate(252 28) rotate(0)"><g class="hd" style="--n:4"><circle r="12" fill="#7A9DFF"/></g><rect class="scr" x="-11" y="25" width="22" height="13" rx="3.500"/></g><g class="seat" style="--n:5;transform-box:view-box;transform-origin:0 0" transform="translate(306 69) rotate(90)"><g class="hd" style="--n:5"><circle r="12" fill="#A9B8DC"/></g><rect class="scr" x="-11" y="25" width="22" height="13" rx="3.500"/></g><g class="seat" style="--n:6;transform-box:view-box;transform-origin:0 0" transform="translate(306 100) rotate(90)"><g class="hd" style="--n:6"><circle r="12" fill="#0B1020"/></g><rect class="scr" x="-11" y="25" width="22" height="13" rx="3.500"/></g><g class="seat" style="--n:7;transform-box:view-box;transform-origin:0 0" transform="translate(253 148) rotate(180)"><g class="hd" style="--n:7"><circle r="12" fill="#7A9DFF"/></g><rect class="scr" x="-11" y="25" width="22" height="13" rx="3.500"/></g><g class="seat" style="--n:8;transform-box:view-box;transform-origin:0 0" transform="translate(217 148) rotate(180)"><g class="hd" style="--n:8"><circle r="12" fill="#A9B8DC"/></g><rect class="scr" x="-11" y="25" width="22" height="13" rx="3.500"/></g><g class="seat" style="--n:9;transform-box:view-box;transform-origin:0 0" transform="translate(181 148) rotate(180)"><g class="hd" style="--n:9"><circle r="12" fill="#0B1020"/></g><rect class="scr" x="-11" y="25" width="22" height="13" rx="3.500"/></g><g class="seat" style="--n:10;transform-box:view-box;transform-origin:0 0" transform="translate(145 148) rotate(180)"><g class="hd" style="--n:10"><circle r="12" fill="#7A9DFF"/></g><rect class="scr" x="-11" y="25" width="22" height="13" rx="3.500"/></g><g class="seat" style="--n:11;transform-box:view-box;transform-origin:0 0" transform="translate(109 148) rotate(180)"><g class="hd" style="--n:11"><circle r="12" fill="#A9B8DC"/></g><rect class="scr" x="-11" y="25" width="22" height="13" rx="3.500"/></g><g class="seat" style="--n:12;transform-box:view-box;transform-origin:0 0" transform="translate(73 148) rotate(180)"><g class="hd" style="--n:12"><circle r="12" fill="#0B1020"/></g><rect class="scr" x="-11" y="25" width="22" height="13" rx="3.500"/></g><g class="seat" style="--n:13;transform-box:view-box;transform-origin:0 0" transform="translate(20 100) rotate(270)"><g class="hd" style="--n:13"><circle r="12" fill="#7A9DFF"/></g><rect class="scr" x="-11" y="25" width="22" height="13" rx="3.500"/></g><g class="seat" style="--n:14;transform-box:view-box;transform-origin:0 0" transform="translate(20 69) rotate(270)"><g class="hd" style="--n:14"><circle r="12" fill="#A9B8DC"/></g><rect class="scr" x="-11" y="25" width="22" height="13" rx="3.500"/></g>
+          </svg>
+          <b class="h6">6 часов</b>
+          <b class="nm">ИИ для команды</b>
+          <p class="sm">Практика для отдела из 8–15 человек. Вся работа занимает 2–3 недели.</p>
+          <ul class="got">
+            <li><svg><use href="#i-check"/></svg><span>Сценарии под задачи отдела</span></li>
+            <li><svg><use href="#i-check"/></svg><span>Свой рабочий сценарий у каждого</span></li>
+            <li><svg><use href="#i-check"/></svg><span>Памятка, какие данные можно отдавать ИИ</span></li>
+            <li><svg><use href="#i-check"/></svg><span>30 дней курса и заданий в <nobr>OG CRE8R²</nobr></span></li>
+            <li><svg><use href="#i-check"/></svg><span>Созвон через две недели, чтобы сверить результат</span></li>
+          </ul>
+          <div class="btns"><a class="btn btn-ink" data-glass="tinted" href="https://wa.me/77051097664?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%98%D0%BB%D1%8C%D1%8F%D1%81%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D1%8B.%0A%D0%9E%D1%82%D0%B4%D0%B5%D0%BB%3A%20%0A%D0%A1%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D1%87%D0%B5%D0%BB%D0%BE%D0%B2%D0%B5%D0%BA%3A%20%0A%D0%A7%D1%82%D0%BE%20%D1%81%D0%B5%D0%B9%D1%87%D0%B0%D1%81%20%D0%B4%D0%B5%D0%BB%D0%B0%D0%B5%D0%BC%20%D1%80%D1%83%D0%BA%D0%B0%D0%BC%D0%B8%3A%20" target="_blank" rel="noopener"><svg><use href="#i-whatsapp"/></svg>Обсудить обучение</a></div>
+        </div>
+        <button class="tile plan on-dark" data-d="plan">
+          <svg class="art" viewBox="0 0 180 166" preserveAspectRatio="xMinYMin meet" aria-hidden="true"><g transform="translate(16 20)"><path d="M10 12h104a19 19 0 0 1 0 38H10" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="3"/><g fill="#5F83E0"><circle cx="10" cy="12" r="9"/><circle cx="62" cy="12" r="9"/><circle cx="114" cy="12" r="9"/><circle cx="114" cy="50" r="9"/><circle cx="10" cy="50" r="9"/></g><circle cx="62" cy="50" r="9" fill="#123CB0"/><circle class="hit" cx="62" cy="50" r="9"/><g class="lens"><circle cx="10" cy="12" r="16" fill="none" stroke="#fff" stroke-width="4"/><path d="M21.500 23.500l9 9" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g></g></svg>
+          <i class="go"><svg><use href="#i-plus"/></svg></i>
+          <b>Разбор и план</b><span class="s">Неделя, для руководителя</span>
+        </button>
+        <button class="tile paper pilot" data-d="pilot">
+          <svg class="art" viewBox="0 0 180 166" preserveAspectRatio="xMinYMin meet" aria-hidden="true"><defs><clipPath id="c3"><rect x="22" y="22" width="64" height="66" rx="8"/></clipPath></defs><path d="M16 94V30a14 14 0 0 1 14-14h48a14 14 0 0 1 14 14v64z" fill="#0B1020"/><g clip-path="url(#c3)"><rect x="22" y="22" width="64" height="80" fill="#EEF1F7"/><rect x="28" y="30" width="38" height="13" rx="6.500" fill="#fff"/><g class="tap"><rect x="28" y="70" width="52" height="16" rx="8" fill="#2464FB"/></g><g class="app"><rect x="22" y="36" width="64" height="66" rx="10" fill="#7A9DFF"/><circle cx="38" cy="53" r="7" fill="#fff"/><rect x="50" y="47" width="28" height="5" rx="2.500" fill="#fff"/><rect x="50" y="56" width="18" height="5" rx="2.500" fill="#fff" opacity=".7"/><rect x="30" y="68" width="48" height="14" rx="7" fill="#0B1020"/></g></g><g class="fin"><circle cx="92" cy="36" r="13" fill="#2464FB"/><path d="M86.500 36.400l3.800 3.800 7-7.600" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+          <i class="go"><svg><use href="#i-plus"/></svg></i>
+          <b>Пилот <nobr>Mini App</nobr></b><span class="s">4–6 недель, одна задача в Telegram</span>
+        </button>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-how">
+      <h2 id="h-how">Как проходит <svg aria-hidden="true"><use href="#i-down"/></svg></h2>
+      <ol class="card steps" id="steps">
+        <li style="--n:0"><span class="n">1</span><strong>Созвон</strong><p>Называете задачи, которые отдел делает руками. Выбираем, с каких начать.</p></li>
+        <li style="--n:1"><span class="n">2</span><strong>Подготовка</strong><p>Собираю сценарии. Договариваемся, какие данные можно отдавать ИИ, и записываем, сколько времени задача занимает сейчас.</p></li>
+        <li style="--n:2"><span class="n">3</span><strong>Практика</strong><span class="t">6 часов</span><p>Каждый делает свою задачу в инструментах, которые вам доступны.</p></li>
+        <li style="--n:3"><span class="n">4</span><strong>Сверка</strong><span class="t">через 2 недели</span><p>Созваниваемся и смотрим, что прижилось в работе, а что поправить.</p></li>
+        <li style="--n:4"><span class="n">5</span><strong>Закрепление</strong><span class="t">30 дней</span><p>Курс и задания в <nobr>OG CRE8R²</nobr>, моём приложении в Telegram. Ставить ничего не нужно.</p></li>
+      </ol>
+      <div class="grid">
+        <div class="tile wide time">
+          <div class="bars" aria-hidden="true"><div class="r"><i></i><em>3 часа вручную</em></div><div class="r aim"><i></i><em>цель: 40 минут с проверкой</em></div></div>
+          <b>Результат видно по времени</b>
+          <span class="s">Пример: недельный отчёт отдела продаж. Это цель пилота, а не результат клиента. Ваше время запишем до занятия и сравним через две недели.</span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-who">
+      <h2 id="h-who">Кто ведёт <svg aria-hidden="true"><use href="#i-down"/></svg></h2>
+      <div class="grid">
+        <a class="tile wide host on-dark" href="../">
+          <img class="ph" src="a/host.4064db1b.webp" width="1098" height="922" loading="lazy" decoding="async" alt="">
+          <i class="go"><svg><use href="#i-out"/></svg></i>
+          <b>Ильяс Азелханов</b><span class="s">Кейсы, опыт и свои проекты</span>
+        </a>
+        <a class="tile live-ph on-dark" href="https://ru.linkedin.com/posts/elazart_%D0%B8%D0%B8%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D1%8B-%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0-dba-activity-7538445686627827712-0fZL" target="_blank" rel="noopener">
+          <img class="ph" src="a/dba.ae47a25a.webp" width="540" height="710" loading="lazy" decoding="async" alt="">
+          <i class="go"><svg><use href="#i-out"/></svg></i>
+          <b>Практика для DBA</b><span class="s">AlmaU, 2026. Собирали своих <nobr>ИИ-агентов</nobr></span>
+        </a>
+        <a class="tile live-ph on-dark" href="https://ru.linkedin.com/posts/elazart_%D0%BA%D0%B0%D0%B6%D0%B4%D1%8B%D0%B9-%D0%B4%D0%B5%D0%BD%D1%8C-%D0%BA%D1%83%D1%80%D1%81%D0%B0-%D0%B2-almau-%D0%B1%D1%8B%D0%BB-%D0%BF%D0%BE%D1%81%D0%B2%D1%8F%D1%89%D1%91%D0%BD-%D0%BE%D1%82%D0%B4%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9-activity-7534880531323228161-F0lS" target="_blank" rel="noopener">
+          <img class="ph" src="a/course.dceb1619.webp" width="540" height="710" loading="lazy" decoding="async" alt="">
+          <i class="go"><svg><use href="#i-out"/></svg></i>
+          <b>Курс для студентов</b><span class="s">AlmaU, 2026. Вместе с Аружан Каримовой</span>
+        </a>
+      </div>
+      <div class="card">
+        <a class="row" href="https://www.youtube.com/watch?v=vSM-MnCl9QI" target="_blank" rel="noopener"><span class="y">2025</span><span><strong>Подкаст Digital Business</strong><em>Как ИИ меняет рынок труда</em></span><svg class="o" aria-hidden="true"><use href="#i-out"/></svg></a>
+        <div class="row"><span class="y">2021</span><span><strong>Преподавал в AlmaU</strong><em>И руководил проектами, до 2026</em></span></div>
+      </div>
+      <p class="cap">С кем работал: проекты, мероприятия и образовательные программы</p>
+      <div class="belt off" id="belt" role="img" aria-label="AlmaU, Nazarbayev University, Astana Hub, ERG, MARS, 1FIT, QazInnovations, MOST IT Hub, НПП «Атамекен», Enactus, DigitalBusiness.kz, Documentolog, Байтурсынов университет, КарТУ им. Сагинова, Торайгыров университет, КИнЭУ"><div><span><img src="../a/l-almau.ad644cfc.webp" alt="" decoding="async"></span><span><img src="../a/l-astana-hub.3dcdbabd.webp" alt="" decoding="async"></span><span><img src="../a/l-mars.0c75a294.webp" alt="" decoding="async"></span><span><img src="../a/l-qazinnovations.ef157b2c.webp" alt="" decoding="async"></span><span><img src="../a/l-atameken.20e2c169.webp" alt="" decoding="async"></span><span><img src="../a/l-digitalbusiness.29b01f4f.webp" alt="" decoding="async"></span><span><img src="../a/l-baitursynov.33e26dfa.webp" alt="" decoding="async"></span><span><img src="../a/l-toraighyrov.aa2234d1.webp" alt="" decoding="async"></span><span><img src="../a/l-almau.ad644cfc.webp" alt="" decoding="async"></span><span><img src="../a/l-astana-hub.3dcdbabd.webp" alt="" decoding="async"></span><span><img src="../a/l-mars.0c75a294.webp" alt="" decoding="async"></span><span><img src="../a/l-qazinnovations.ef157b2c.webp" alt="" decoding="async"></span><span><img src="../a/l-atameken.20e2c169.webp" alt="" decoding="async"></span><span><img src="../a/l-digitalbusiness.29b01f4f.webp" alt="" decoding="async"></span><span><img src="../a/l-baitursynov.33e26dfa.webp" alt="" decoding="async"></span><span><img src="../a/l-toraighyrov.aa2234d1.webp" alt="" decoding="async"></span></div><div><span><img src="../a/l-nazarbayev-university.5658520e.webp" alt="" decoding="async"></span><span><img src="../a/l-erg.b2021a5c.webp" alt="" decoding="async"></span><span><img src="../a/l-1fit.3db1a4c8.webp" alt="" decoding="async"></span><span><img src="../a/l-most-it-hub.97776520.webp" alt="" decoding="async"></span><span><img src="../a/l-enactus.6ba9e8d1.webp" alt="" decoding="async"></span><span><img src="../a/l-documentolog.ecbf4dd2.webp" alt="" decoding="async"></span><span><img src="../a/l-saginov.70afbfd4.webp" alt="" decoding="async"></span><span><img src="../a/l-kineu.05c2f4e6.webp" alt="" decoding="async"></span><span><img src="../a/l-nazarbayev-university.5658520e.webp" alt="" decoding="async"></span><span><img src="../a/l-erg.b2021a5c.webp" alt="" decoding="async"></span><span><img src="../a/l-1fit.3db1a4c8.webp" alt="" decoding="async"></span><span><img src="../a/l-most-it-hub.97776520.webp" alt="" decoding="async"></span><span><img src="../a/l-enactus.6ba9e8d1.webp" alt="" decoding="async"></span><span><img src="../a/l-documentolog.ecbf4dd2.webp" alt="" decoding="async"></span><span><img src="../a/l-saginov.70afbfd4.webp" alt="" decoding="async"></span><span><img src="../a/l-kineu.05c2f4e6.webp" alt="" decoding="async"></span></div></div>
+    </section>
+
+    <section aria-labelledby="h-faq">
+      <h2 id="h-faq">Вопросы <svg aria-hidden="true"><use href="#i-down"/></svg></h2>
+      <div class="card faq">
+        <details><summary>Есть бесплатные курсы. Зачем платить?<i><svg aria-hidden="true"><use href="#i-plus"/></svg></i></summary><p>Для базы берите бесплатные. На занятии мы собираем сценарии на задачах вашего отдела и сразу проверяем, что вышло.</p></details>
+        <details><summary>Команда не техническая. Справится?<i><svg aria-hidden="true"><use href="#i-plus"/></svg></i></summary><p>Да. Код писать не нужно. Нужна задача, которую человек делает регулярно.</p></details>
+        <details><summary>Можно ли показывать ИИ данные компании?<i><svg aria-hidden="true"><use href="#i-plus"/></svg></i></summary><p>Не любые. До занятия договариваемся, что можно, и работаем на обезличенных примерах. Правила вашей компании важнее моих.</p></details>
+        <details><summary>Сколько времени сэкономим?<i><svg aria-hidden="true"><use href="#i-plus"/></svg></i></summary><p>Заранее процент не обещаю, он зависит от задачи. Поэтому записываем время до занятия и сравниваем через две недели.</p></details>
+        <details><summary>Не знаем, с какой задачи начать<i><svg aria-hidden="true"><use href="#i-plus"/></svg></i></summary><p>Тогда начинаем с «Разбора и плана»: за неделю выберем процесс и составим план.</p></details>
+        <details><summary>Нас меньше восьми<i><svg aria-hidden="true"><use href="#i-plus"/></svg></i></summary><p>Напишите, сколько вас и чем занимаетесь. Скажу, нужна вам группа или хватит разбора.</p></details>
+        <details><summary>Где и на каком языке?<i><svg aria-hidden="true"><use href="#i-plus"/></svg></i></summary><p>Онлайн или в Алматы, на русском и казахском.</p></details>
+        <details><summary>Сколько стоит?<i><svg aria-hidden="true"><use href="#i-plus"/></svg></i></summary><p>Назову в первом разговоре, когда пойму задачу и размер группы. Работаю по договору.</p></details>
+      </div>
+    </section>
+
+    <section class="cta" id="cta">
+      <b class="h">Напишите, что отдел делает руками</b>
+      <p>Подскажу, с чего начать. Файлы и данные клиентов присылать не нужно.</p>
+      <div class="msg" aria-label="Пример сообщения. Отдел: продажи. Сколько человек: 12. Делаем руками: отчёт по пятницам" role="img"><small>Пример сообщения</small><div style="--n:0"><span>Отдел:</span><em>продажи</em></div><div style="--n:1"><span>Сколько человек:</span><em>12</em></div><div style="--n:2"><span>Делаем руками:</span><em>отчёт по пятницам</em></div></div>
+      <div class="btns">
+        <a class="btn btn-w" data-glass="tinted" href="https://wa.me/77051097664?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%98%D0%BB%D1%8C%D1%8F%D1%81%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D1%8B.%0A%D0%9E%D1%82%D0%B4%D0%B5%D0%BB%3A%20%0A%D0%A1%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D1%87%D0%B5%D0%BB%D0%BE%D0%B2%D0%B5%D0%BA%3A%20%0A%D0%A7%D1%82%D0%BE%20%D1%81%D0%B5%D0%B9%D1%87%D0%B0%D1%81%20%D0%B4%D0%B5%D0%BB%D0%B0%D0%B5%D0%BC%20%D1%80%D1%83%D0%BA%D0%B0%D0%BC%D0%B8%3A%20" target="_blank" rel="noopener"><svg><use href="#i-whatsapp"/></svg>Обсудить обучение</a>
+        <a class="btn btn-soft" href="https://t.me/elazart?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%98%D0%BB%D1%8C%D1%8F%D1%81%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D1%8B.%0A%D0%9E%D1%82%D0%B4%D0%B5%D0%BB%3A%20%0A%D0%A1%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D1%87%D0%B5%D0%BB%D0%BE%D0%B2%D0%B5%D0%BA%3A%20%0A%D0%A7%D1%82%D0%BE%20%D1%81%D0%B5%D0%B9%D1%87%D0%B0%D1%81%20%D0%B4%D0%B5%D0%BB%D0%B0%D0%B5%D0%BC%20%D1%80%D1%83%D0%BA%D0%B0%D0%BC%D0%B8%3A%20" target="_blank" rel="noopener"><svg><use href="#i-telegram"/></svg>Написать в Telegram</a>
+      </div>
+    </section>
+  </main>
+  <footer><svg viewBox="90 0 762 446" aria-hidden="true"><path fill="currentColor" d="M342.43,192.6l-30.94,57.57-34.1,62.91-69.53,124.13c-3.45,6.16-9.51,8.15-16.24,8.13l-77.74-.25c-1.77,0-3.35-.87-4.11-1.55-.91-.81-2.04-3.76-1.12-5.45l44.9-82.23,80.16-146.66L344.55.07l68.69-.05,37.54,60.86,77.69,127.46-51.86,39.98-20.1,15.04-58.72-100.39-15.44-26.28-39.92,75.91Z"/><path fill="#2464FB" d="M257.6,445.22c-8.39-.02-14.83-5.26-17.55-12.16-3.1-7.87-.98-16.31,5.81-21.67l9.46-7.46,29.07-20.08,119.38-85.13,29.53-21.88c68.39-50.66,135.14-102.42,200.49-156.91l37.5-32.6-179.84-.2L437.66.05l359.21-.05c13.35,1.66,24.81,8.63,31.73,19.31,13.02,20.09,6.57,43.02-11.59,56.96l-35.89,29.98-29.85,24.29-89.59,71.25-134.53,104.28c-59.91,46.44-121.53,89.75-185.42,130.11-10.17,6.43-20.24,9.17-32.27,9.15l-51.87-.1Z"/><polygon fill="currentColor" points="850.28 445.12 572.57 445.13 507.33 336.36 561.63 295.62 583.57 278.79 643.08 377.2 810.38 377.09 836.85 421.25 850.28 445.12"/></svg><span>Ильяс Азелханов, Алматы, 2026<br><a href="../">Обо мне и моих проектах</a></span></footer>
+</div>
+
+<a class="dock" id="dock" data-glass="hybrid" href="https://wa.me/77051097664?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%98%D0%BB%D1%8C%D1%8F%D1%81%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D1%8B.%0A%D0%9E%D1%82%D0%B4%D0%B5%D0%BB%3A%20%0A%D0%A1%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D1%87%D0%B5%D0%BB%D0%BE%D0%B2%D0%B5%D0%BA%3A%20%0A%D0%A7%D1%82%D0%BE%20%D1%81%D0%B5%D0%B9%D1%87%D0%B0%D1%81%20%D0%B4%D0%B5%D0%BB%D0%B0%D0%B5%D0%BC%20%D1%80%D1%83%D0%BA%D0%B0%D0%BC%D0%B8%3A%20" target="_blank" rel="noopener"><img src="a/ava.6358e681.webp" width="44" height="44" alt="">Обсудить обучение</a>
+
+<dialog id="dlg" aria-labelledby="dlg-t"><div id="dlg-b"></div><button class="x-btn" id="dlg-x" aria-label="Закрыть"><svg><use href="#i-x"/></svg></button></dialog>
+
+<template id="s-mail"><div class="sh"><h3 id="dlg-t">Письма и описания</h3><p>Отдел раз за разом правит одни и те же черновики. Учимся один раз показать ИИ хороший образец и дальше править по мелочи.</p><dl><div><dt>ИИ</dt><dd>Пишет черновик по вашему образцу</dd></div><div><dt>Человек</dt><dd>Правит, подписывает и отправляет</dd></div><div><dt>Правило</dt><dd>Нет удачного образца, сначала пишем его сами</dd></div></dl><div class="ln"><a class="btn btn-ink" href="https://wa.me/77051097664?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%98%D0%BB%D1%8C%D1%8F%D1%81%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D1%8B.%0A%D0%A2%D0%B5%D0%BC%D0%B0%3A%20%D0%BF%D0%B8%D1%81%D1%8C%D0%BC%D0%B0%20%D0%B8%20%D0%BE%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D1%8F%0A%D0%9E%D1%82%D0%B4%D0%B5%D0%BB%3A%20%0A%D0%A1%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D1%87%D0%B5%D0%BB%D0%BE%D0%B2%D0%B5%D0%BA%3A%20" target="_blank" rel="noopener"><svg><use href="#i-whatsapp"/></svg>Обсудить похожую задачу</a></div></div></template>
+<template id="s-offer"><div class="sh"><h3 id="dlg-t">Три предложения поставщиков</h3><p>Каждый поставщик пишет условия по-своему. Учимся сводить их в одну таблицу и находить места, где сравнивать напрямую нельзя.</p><dl><div><dt>ИИ</dt><dd>Собирает цену, срок и условия в таблицу, отмечает расхождения</dd></div><div><dt>Человек</dt><dd>Уточняет спорное и выбирает</dd></div><div><dt>Правило</dt><dd>Вместо названий ставим А, Б и В</dd></div></dl><div class="ln"><a class="btn btn-ink" href="https://wa.me/77051097664?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%98%D0%BB%D1%8C%D1%8F%D1%81%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D1%8B.%0A%D0%A2%D0%B5%D0%BC%D0%B0%3A%20%D1%81%D1%80%D0%B0%D0%B2%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BF%D1%80%D0%B5%D0%B4%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B9%0A%D0%9E%D1%82%D0%B4%D0%B5%D0%BB%3A%20%0A%D0%A1%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D1%87%D0%B5%D0%BB%D0%BE%D0%B2%D0%B5%D0%BA%3A%20" target="_blank" rel="noopener"><svg><use href="#i-whatsapp"/></svg>Обсудить похожую задачу</a></div></div></template>
+<template id="s-data"><div class="sh"><h3 id="dlg-t">Какие данные можно отдавать ИИ</h3><p>С этого начинаем до занятия, чтобы никто не вставил в чат лишнего. Памятка остаётся у команды.</p><dl><div><dt>Можно</dt><dd>Публичные тексты, шаблоны, обезличенные примеры</dd></div><div><dt>Спросить</dt><dd>Регламенты, планы и переписку: только в сервисе, который разрешила компания</dd></div><div><dt>Нельзя</dt><dd>ИИН, счета и карты, медицинские данные, пароли, документы под NDA</dd></div></dl><div class="ln"><a class="btn btn-ink" href="https://wa.me/77051097664?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%98%D0%BB%D1%8C%D1%8F%D1%81%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D1%8B.%0A%D0%A2%D0%B5%D0%BC%D0%B0%3A%20%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%8B%20%D1%81%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%BC%D0%B8%0A%D0%9E%D1%82%D0%B4%D0%B5%D0%BB%3A%20%0A%D0%A1%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D1%87%D0%B5%D0%BB%D0%BE%D0%B2%D0%B5%D0%BA%3A%20" target="_blank" rel="noopener"><svg><use href="#i-whatsapp"/></svg>Обсудить обучение</a></div></div></template>
+<template id="s-req"><div class="sh"><h3 id="dlg-t">Ответ на заявку</h3><p>Клиент пишет как удобно ему: «Нужно 40 худи к пятнице, с лого». Учимся быстро доставать суть и сразу спрашивать недостающее.</p><dl><div><dt>ИИ</dt><dd>Выписывает, что нужно и к какому сроку, готовит ответ с вопросом</dd></div><div><dt>Человек</dt><dd>Проверяет и отправляет</dd></div><div><dt>Правило</dt><dd>Цену и срок ИИ не обещает</dd></div></dl><div class="ln"><a class="btn btn-ink" href="https://wa.me/77051097664?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%98%D0%BB%D1%8C%D1%8F%D1%81%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D1%8B.%0A%D0%A2%D0%B5%D0%BC%D0%B0%3A%20%D0%BE%D1%82%D0%B2%D0%B5%D1%82%D1%8B%20%D0%BD%D0%B0%20%D0%B7%D0%B0%D1%8F%D0%B2%D0%BA%D0%B8%0A%D0%9E%D1%82%D0%B4%D0%B5%D0%BB%3A%20%0A%D0%A1%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D1%87%D0%B5%D0%BB%D0%BE%D0%B2%D0%B5%D0%BA%3A%20" target="_blank" rel="noopener"><svg><use href="#i-whatsapp"/></svg>Обсудить похожую задачу</a></div></div></template>
+<template id="s-plan"><div class="sh"><h3 id="dlg-t">Разбор и план</h3><p>За два часа разбираем один процесс. Вы получаете письменный план: что пробуем, с чем сравниваем и какие данные не используем.</p><dl><div><dt>Кому</dt><dd>Собственнику или руководителю</dd></div><div><dt>Срок</dt><dd>1 неделя</dd></div></dl><div class="ln"><a class="btn btn-ink" href="https://wa.me/77051097664?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%98%D0%BB%D1%8C%D1%8F%D1%81%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%C2%AB%D0%A0%D0%B0%D0%B7%D0%B1%D0%BE%D1%80%20%D0%B8%20%D0%BF%D0%BB%D0%B0%D0%BD%C2%BB.%0A%D0%A7%D0%B5%D0%BC%20%D0%B7%D0%B0%D0%BD%D0%B8%D0%BC%D0%B0%D0%B5%D0%BC%D1%81%D1%8F%3A%20%0A%D0%9A%D0%B0%D0%BA%D0%BE%D0%B9%20%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%20%D0%B7%D0%B0%D0%B1%D0%B8%D1%80%D0%B0%D0%B5%D1%82%20%D0%B2%D1%80%D0%B5%D0%BC%D1%8F%3A%20" target="_blank" rel="noopener"><svg><use href="#i-whatsapp"/></svg>Обсудить разбор</a></div></div></template>
+<template id="s-pilot"><div class="sh"><h3 id="dlg-t">Пилот Mini App</h3><p>Собираю приложение в Telegram под одну задачу. Принимаете по чек-листу, после запуска ещё 30 дней поддержки.</p><dl><div><dt>Кому</dt><dd>Клубу, школе, кофейне или команде</dd></div><div><dt>Срок</dt><dd>4–6 недель</dd></div></dl><div class="ln"><a class="btn btn-ink" href="https://wa.me/77051097664?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%98%D0%BB%D1%8C%D1%8F%D1%81%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D0%B8%D0%BB%D0%BE%D1%82%20Mini%20App.%0A%D0%A7%D0%B5%D0%BC%20%D0%B7%D0%B0%D0%BD%D0%B8%D0%BC%D0%B0%D0%B5%D0%BC%D1%81%D1%8F%3A%20%0A%D0%9A%D0%B0%D0%BA%D1%83%D1%8E%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D1%83%20%D1%80%D0%B5%D1%88%D0%B8%D1%82%D1%8C%3A%20" target="_blank" rel="noopener"><svg><use href="#i-whatsapp"/></svg>Обсудить приложение</a></div></div></template>
+
+<script>
+(function(){
+  var d=document,root=d.documentElement,$=function(i){return d.getElementById(i)};
+  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Рисунки идут по кругу, пока плитка на экране; уходя с него, останавливаются на готовом рисунке
+  var len={mail:[1900,860],data:[1250,780],offer:[1900,780],req:[2100,1000],main:[2000,1450],plan:[2050,1020],pilot:[1850,560],steps:[3000,1650],time:[2250,850],msg:[2700,1080]}; // мс: туда и обратно
+  function loop(t){
+    var vis=false,run=false,ms,k;
+    for(k in len)if(t.classList.contains(k))ms=len[k];
+    function play(){t.classList.remove('re');void t.offsetWidth;t.classList.add('on');setTimeout(back,ms[0]+1800)}
+    function back(){if(!vis){run=false;return}t.classList.add('re');t.classList.remove('on');setTimeout(play,ms[1]+350)}
+    return function(v){vis=v;if(!v||run)return;run=true;if(t.classList.contains('on'))setTimeout(back,300);else play()};
+  }
+  // Линия шагов проходит от первого кружка до пятого
+  var steps=$('steps'),rail=d.createElement('span');
+  rail.className='rail';rail.appendChild(d.createElement('i'));rail.setAttribute('aria-hidden','true');
+  function fit(){var n=steps.querySelectorAll('.n'),top=steps.getBoundingClientRect().top,a=n[0].getBoundingClientRect(),b=n[n.length-1].getBoundingClientRect();rail.style.top=a.top-top+17+'px';rail.style.height=b.top-a.top+'px'}
+  steps.firstElementChild.appendChild(rail);rail.parentNode.style.position='static';
+  fit();addEventListener('resize',fit);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(fit);
+  var art=d.querySelectorAll('.mail,.data,.offer,.req,.main,.plan,.pilot,.steps,.time,.msg');
+  if('IntersectionObserver' in window){
+    root.classList.add('js');
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      var big=e.target.offsetHeight>innerHeight*.6,v=e.isIntersecting&&(big?e.intersectionRatio>.2:e.intersectionRatio>.45);
+      if(!still)e.target._loop(v);
+      else if(v){e.target.classList.add('on');io.unobserve(e.target)}
+    })},{threshold:[.2,.21,.45,.46]});
+    art.forEach(function(t){t._loop=loop(t);io.observe(t)});
+    // Кнопка видна, пока на экране нет ни карточки, ни финального блока
+    var seen={me:true,cta:false},dock=$('dock');
+    var io2=new IntersectionObserver(function(es){es.forEach(function(e){seen[e.target.id]=e.isIntersecting});dock.classList.toggle('show',!seen.me&&!seen.cta)});
+    io2.observe($('me'));io2.observe($('cta'));
+    var belt=$('belt');
+    new IntersectionObserver(function(e){belt.classList.toggle('off',!e[0].isIntersecting)}).observe(belt);
+  }else $('belt').classList.remove('off');
+  // Баннер: четыре экрана по кругу, как сторис
+  (function(){
+    var c=$('cover'),job=$('job'),tx=c.querySelectorAll('.tx'),sg=$('segs').children,n=tx.length,cur=0,user=false,off=false,hold=false;
+    function halt(){c.classList.toggle('halt',user||off||hold)}
+    function show(i){
+      cur=(i+n)%n;
+      for(var k=0;k<n;k++){tx[k].classList.toggle('on',k===cur);sg[k].className=k<cur?'done':''}
+      job.dataset.s=cur;
+      void c.offsetWidth;
+      sg[cur].className=still?'done':'now';c.classList.add('live');
+    }
+    $('segs').addEventListener('animationend',function(e){if(!still&&e.animationName==='seg')show(cur+1)});
+    var pz=$('pz'),t0=0;
+    if(!still){pz.hidden=false;pz.addEventListener('click',function(){user=!user;pz.setAttribute('aria-label',user?'Продолжить показ':'Остановить показ');halt()})}
+    else sg[0].className='done';
+    [['prev',-1],['next',1]].forEach(function(a){
+      var b=$(a[0]);b.hidden=false;
+      b.addEventListener('pointerdown',function(){t0=Date.now();hold=true;halt()});
+      ['pointerup','pointercancel','pointerleave'].forEach(function(ev){b.addEventListener(ev,function(){hold=false;halt()})});
+      b.addEventListener('click',function(e){if(e.detail&&Date.now()-t0>350)return;show(cur+a[1])});
+      b.addEventListener('contextmenu',function(e){e.preventDefault()});
+    });
+    if('IntersectionObserver' in window)new IntersectionObserver(function(e){off=!e[0].isIntersecting;halt()}).observe(c);
+  })();
+  // Подробности
+  var dlg=$('dlg'),body=$('dlg-b');
+  d.querySelectorAll('[data-d]').forEach(function(b){
+    b.setAttribute('aria-haspopup','dialog');
+    b.addEventListener('click',function(){
+      body.replaceChildren($('s-'+b.dataset.d).content.cloneNode(true));
+      dlg.showModal();dlg.scrollTop=0;root.style.overflow='hidden';
+    });
+  });
+  dlg.addEventListener('close',function(){root.style.overflow=''});
+  $('dlg-x').addEventListener('click',function(){dlg.close()});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+})();
+</script>
+<script>
+// Жидкое стекло на кнопках: только после загрузки страницы, без WebGL2 и при «Уменьшить движение» не грузится
+addEventListener('load',function(){
+  if(!window.WebGL2RenderingContext||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  (window.requestIdleCallback||function(f){setTimeout(f,600)})(function(){var s=document.createElement('script');s.src='a/glass.cb9ddb2c.js';document.body.appendChild(s)},{timeout:3000});
+});
+</script>
+</body>
+</html>
