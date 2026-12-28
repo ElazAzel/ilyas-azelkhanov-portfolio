@@ -272,20 +272,54 @@ dialog[open]{animation:up .28s cubic-bezier(.2,.8,.2,1)}
 .js .arch .bld{stroke-dashoffset:1}.js .arch.on .bld{stroke-dashoffset:0;transition:stroke-dashoffset 1.6s .2s ease-out}
 .js .arch .f{opacity:0}.js .arch.on .f{opacity:1;transition:opacity .6s 1.5s}
 
-/* Повтор: .re мягко возвращает рисунок к началу, потом снова .on */
-@keyframes fo{from{opacity:1}to{opacity:0}}
-@keyframes fi{from{opacity:0}}
-@keyframes hdb{from{transform:translateX(206px)}to{transform:none}}
-.js .hack.re .m,.js .hack.re .q,.js .course.re .hero{animation:fo .4s both}
-.js .dba.re .knob{transition:transform .45s cubic-bezier(.4,0,.2,1)}.js .dba.re .trk{transition:fill .45s}
-.js .bab.re .w{transition:fill .4s}
-.js .course.re .coin{opacity:0}
-.js .course.lp.on .hero{animation:hop 1.5s .4s steps(12) both,fi .3s backwards}
-.js .course.lp.on .coin{animation:coin .3s 1.55s forwards,fi .3s backwards}
-.js .crack.re .route,.js .arch.re .bld{stroke-dashoffset:0;opacity:0;transition:opacity .4s}
-.js .arch.re .f{opacity:0;transition:opacity .4s}
+/* Повтор: .re движением возвращает рисунок к первому кадру, потом снова .on */
+@media (prefers-reduced-motion:no-preference){
+/* ТЗ: сканер идёт обратно вверх и по пути убирает вопросы и пометки */
+.js .hack .scan{opacity:1}
+.js .hack.on .scan{animation:sc1 2.2s .2s ease-in-out both}
+.js .hack.re .scan{animation:sc2 1.3s linear both}
+@keyframes sc1{to{transform:translateY(132px)}}
+@keyframes sc2{from{transform:translateY(132px)}to{transform:none}}
+.js .hack.re .m{transform-origin:0 50%;animation:wipe .22s linear both}
+.js .hack.re .q{animation:shut .26s cubic-bezier(.6,-.5,.8,.3) both}
+.js .hack.re .d3{animation-delay:.16s}.js .hack.re .d2{animation-delay:.54s}.js .hack.re .d1{animation-delay:.93s}
+.js .hack.re .q.d3{animation-delay:.45s}
+@keyframes wipe{from{opacity:1}to{opacity:1;transform:scaleX(0)}}
+@keyframes shut{from{opacity:1}to{opacity:1;transform:scale(0)}}
+/* Авиарежим: переключатель щёлкает обратно тем же движением */
+.js .dba.re .knob{transition:transform .5s cubic-bezier(.3,1.4,.5,1)}.js .dba.re .trk{transition:fill .4s}
+/* 2 из 16: обе точки переворачиваются серой стороной */
+.bab .w{transform-box:fill-box;transform-origin:center}
+.js .bab.re .w{animation:flip .5s ease-in-out both}.js .bab.re .w2{animation-delay:.3s}
+@keyframes flip{0%{fill:var(--blue);transform:none}50%{fill:var(--blue);transform:scaleX(0)}50.1%{fill:var(--line);transform:scaleX(0)}100%{fill:var(--line);transform:none}}
+/* Своя игра: герой прыгает за правый край, выбегает слева на старт, монетка падает на место */
+.js .course .hero{transform:translate(-62px,0)}
+.js .course.re .hero{animation:lap 1.7s steps(9) both}
+@keyframes lap{0%{transform:translate(0,-16px)}14%{transform:translate(12px,-16px)}32%{transform:translate(52px,-42px)}52%{transform:translate(124px,-6px)}52.1%{transform:translate(-128px,-18px)}72%{transform:translate(-98px,-30px)}88%{transform:translate(-72px,0)}100%{transform:translate(-62px,0)}}
+.js .course.re .coin{animation:drop .5s 1.1s steps(8) both}
+@keyframes drop{0%{transform:translateY(-34px)}70%{transform:none}85%{transform:translateY(-5px)}100%{transform:none}}
+/* Маршрут: линия уезжает вслед за собой до Алматы, города подпрыгивают, когда она их проходит */
+.js .crack.re .route{animation:gone 1.2s ease-in-out both}
+@keyframes gone{from{stroke-dashoffset:0}to{stroke-dashoffset:-1}}
+.crack circle{transform-box:fill-box;transform-origin:center}
+.js .crack.re circle{animation:beat .4s ease-out}.js .crack.re circle:nth-child(2){animation-delay:.52s}.js .crack.re circle:nth-child(3){animation-delay:1s}
+@keyframes beat{45%{transform:scale(1.45)}}
+/* ARchitecKZ: стены уходят вниз в чертёж, линии сматываются туда, откуда начались */
+.js .arch.re .f{opacity:1;animation:sink .8s ease-in both}
+@keyframes sink{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(100% 0 0 0)}}
+.js .arch.re .bld{animation:back 1.1s .55s ease-in-out both}
+@keyframes back{from{stroke-dashoffset:0}to{stroke-dashoffset:1}}
+/* Видеостудия: как была */
 .js .vid.re .cl{transition:transform .4s cubic-bezier(.4,0,.2,1)}
 .js .vid.re .hd{animation:hdb .45s ease-in-out both}
+@keyframes hdb{from{transform:translateX(206px)}to{transform:none}}
+/* Экраны баннера: перед сменой рисунок складывается в обратном порядке */
+.sc.on .a{animation:rise .45s calc(var(--i)*1ms) cubic-bezier(.2,1.2,.4,1) both,fold .34s calc(4.8s - var(--i)*.13ms) cubic-bezier(.6,-.3,.75,.2) forwards}
+.sc.on .p{animation:pop .35s calc(var(--i)*1ms) cubic-bezier(.2,1.5,.4,1) both,fold .3s calc(4.8s - var(--i)*.13ms) cubic-bezier(.6,-.5,.8,.3) forwards}
+.sc.on .lit{animation:lit .3s calc(var(--i)*1ms) both,unlit .25s calc(4.9s - var(--i)*.13ms) forwards}
+@keyframes fold{to{transform:scale(0)}}
+@keyframes unlit{to{fill:rgba(255,255,255,.2)}}
+}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -605,12 +639,12 @@ dialog[open]{animation:up .28s cubic-bezier(.2,.8,.2,1)}
   var d=document,root=d.documentElement,$=function(i){return d.getElementById(i)};
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Рисунки в плитках идут по кругу, пока плитка на экране; уходя с него, останавливаются на готовом рисунке
-  var len={hack:2400,dba:1000,bab:1600,course:1900,crack:1600,arch:2100,vid:3700};
+  var len={hack:[2400,1330],dba:[1000,520],bab:[1600,820],course:[1900,1720],crack:[1600,1420],arch:[2100,1670],vid:[3700,480]}; // мс: туда и обратно
   function loop(t){
-    var vis=false,run=false,ms=0,k;
+    var vis=false,run=false,ms,k;
     for(k in len)if(t.classList.contains(k))ms=len[k];
-    function play(){t.classList.remove('re');void t.offsetWidth;t.classList.add('on');setTimeout(back,ms+1800)}
-    function back(){if(!vis){run=false;return}t.classList.add('lp','re');t.classList.remove('on');setTimeout(play,480)}
+    function play(){t.classList.remove('re');void t.offsetWidth;t.classList.add('on');setTimeout(back,ms[0]+1800)}
+    function back(){if(!vis){run=false;return}t.classList.add('re');t.classList.remove('on');setTimeout(play,ms[1])}
     return function(v){vis=v;if(!v||run)return;run=true;if(t.classList.contains('on'))setTimeout(back,300);else play()};
   }
   var art=d.querySelectorAll('.hack,.dba,.bab,.course,.crack,.arch,.vid');
@@ -659,11 +693,20 @@ dialog[open]{animation:up .28s cubic-bezier(.2,.8,.2,1)}
         if(!fr.length)return;
         var cv=d.createElement('canvas'),g=cv.getContext('2d'),n=-1,time=performance.now()-born,last=0;
         cv.width=+img.getAttribute('width');cv.height=+img.getAttribute('height');cv.setAttribute('role','img');cv.setAttribute('aria-label',img.alt);
-        function draw(){while(n+1<fr.length&&fr[n+1].t<=time){var f=fr[++n];if(f.clr)g.clearRect(f.x,f.y,f.w,f.h);g.drawImage(f.p,f.x,f.y)}}
+        var end=fr[fr.length-1].t,hold=900,all=end+hold+end/1.65; // туда, пауза, обратно чуть быстрее, в сумме один экран баннера
+        function draw(){
+          var at=time<end+hold?time:Math.max(0,end-(time-end-hold)*1.65),k=0,j;
+          while(k+1<fr.length&&fr[k+1].t<=at)k++;
+          if(k===n)return;
+          j=k; // рисуем от ближайшего полного кадра
+          while(j>0&&!(fr[j].clr&&fr[j].w===cv.width))j--;
+          for(;j<=k;j++){var f=fr[j];if(f.clr)g.clearRect(f.x,f.y,f.w,f.h);g.drawImage(f.p,f.x,f.y)}
+          n=k;
+        }
         function tick(now){
           if(cur===0&&!c.classList.contains('halt'))time+=Math.min(now-last,100);
           last=now;
-          if(cur===0&&n<fr.length-1){draw();requestAnimationFrame(tick)}else last=0;
+          if(cur===0&&time<all){draw();requestAnimationFrame(tick)}else last=0;
         }
         again=function(){time=0;n=-1;draw();if(!last){last=performance.now();requestAnimationFrame(tick)}};
         draw();img.parentNode.replaceWith(cv);last=performance.now();requestAnimationFrame(tick);
